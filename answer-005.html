@@ -1,0 +1,728 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 005 题 · 答卷原文</title>
+<style>
+
+:root{
+  --bg:#f5f6f8; --panel:#fff; --ink:#12161f; --sub:#4a5568; --line:#d9dee7;
+  --brand:#1463ff; --ok:#0a7d43; --warn:#8a5a00; --bad:#c62828;
+  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
+  --radius:14px;
+}
+[data-theme="dark"]{
+  --bg:#0e1117; --panel:#161b25; --ink:#e8ecf3; --sub:#9aa6ba; --line:#262d3b;
+  --brand:#6ea8ff; --ok:#38c172; --warn:#e0a845; --bad:#ff6b6b;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
+a{color:var(--brand);text-decoration:none}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;
+  background:rgba(127,127,127,.15);padding:.1em .35em;border-radius:4px;word-break:break-all}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
+h2{font-size:20px;margin-top:8px}
+h3{font-size:16px}
+
+/* header */
+header{background:linear-gradient(180deg,rgba(20,99,255,.10),transparent);
+  border-bottom:1px solid var(--line);margin-bottom:22px}
+.hd{max-width:1080px;margin:0 auto;padding:26px 16px 16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.hd .t{flex:1 1 420px}
+.hd h1{font-size:24px;letter-spacing:-.2px}
+.hd .meta{color:var(--sub);font-size:13px;margin-top:6px}
+.badge{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:999px;padding:6px 12px;font-size:12px;color:var(--sub);box-shadow:var(--shadow)}
+.badge b{color:var(--ink);font-size:14px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:20px}
+nav .in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;font-size:13px;color:var(--sub);padding:6px 10px;border-radius:8px}
+nav a.on{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
+
+section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.sec-h .n{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.08em}
+.note{color:var(--sub);font-size:13px}
+.grid{display:grid;gap:12px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
+
+/* KPI */
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:
+  linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,transparent),transparent)}
+.kpi .v{font-size:30px;font-weight:750;letter-spacing:-.5px}
+.kpi .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
+.kpi .d{font-size:13px;color:var(--sub);margin-top:4px}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--brand)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:hover td{background:color-mix(in srgb,var(--brand) 4%,transparent)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scorebar{position:relative;height:16px;border-radius:4px;background:var(--line);min-width:90px;overflow:hidden}
+.scorebar>span{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.sA{background:linear-gradient(90deg,#1463ff,#5b8def)} .sB{background:linear-gradient(90deg,#0a7d43,#4bab6a)}
+.sC{background:linear-gradient(90deg,#8a5a00,#c9a24b)} .sD{background:linear-gradient(90deg,#c62828,#ef7676)}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
+.tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
+.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent)}
+.tag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,transparent)}
+
+/* cards */
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel)}
+.card-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer}
+.card-h .q{font-size:18px;font-weight:750}
+.card-h .tot{margin-left:auto;font-size:22px;font-weight:750}
+.card-h .tot small{font-size:12px;color:var(--sub);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chev{transition:.2s;color:var(--sub)} .card.open .chev{transform:rotate(90deg)}
+.cbody{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.card.open .cbody{display:block}
+.blk{margin:8px 0}
+.blk .lab{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
+ul{margin:6px 0;padding-left:20px} li{margin:4px 0}
+.fatal{border-left:3px solid var(--bad);padding:8px 10px;background:color-mix(in srgb,var(--bad) 6%,transparent);border-radius:0 8px 8px 0}
+.ref{border-left:3px solid var(--brand);padding:8px 10px;background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
+
+/* callouts */
+.call{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--panel)}
+.call.bad{border-left-color:var(--bad)} .call.ok{border-left-color:var(--ok)}
+.call .h{font-weight:700;margin-bottom:4px}
+
+/* prose (rendered md) */
+.prose{font-size:14.5px} .prose h2{font-size:17px;margin-top:18px} .prose h3{font-size:15.5px;margin-top:16px}
+.prose h4{font-size:14px;margin-top:12px;color:var(--sub)}
+.prose table{font-size:13px} .prose code{font-size:12.5px}
+.prose ul,.prose ol{padding-left:22px}
+.prose blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
+.prose pre{background:rgba(127,127,127,.12);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
+
+/* details */
+details{border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;background:var(--panel);overflow:hidden}
+details>summary{cursor:pointer;padding:12px 14px;font-weight:650;list-style:none;display:flex;gap:8px;align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary:before{content:"\25B8";color:var(--sub);transition:.2s}
+details[open]>summary:before{transform:rotate(90deg)}
+details .din{padding:0 14px 14px;border-top:1px solid var(--line)}
+
+/* toolbar */
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
+.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hidden{display:none!important}
+footer{color:var(--sub);font-size:12.5px;text-align:center;padding:18px}
+@media print{
+  nav,.tools,#theme{display:none!important}
+  body{background:#fff} section,details{break-inside:avoid;box-shadow:none}
+  .card .cbody{display:block!important} details{open:true}
+}
+
+/* sub pages */
+.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
+.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.qid{font-size:20px;font-weight:780;letter-spacing:-.4px}
+.qn{color:var(--sub);font-size:13.5px}
+.qgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
+.qsvg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
+.qinfo{font-size:13.5px}
+.kv{margin:5px 0;color:var(--sub)} .kv b{color:var(--ink);font-weight:650;margin-right:5px}
+.kv code{display:inline-block;max-width:100%}
+.qthumb svg{background:#fff;border-radius:6px}
+.tot-h{margin-left:auto;font-size:26px;font-weight:780} .tot-h small{font-size:12px;color:var(--sub);font-weight:600}
+.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.figs figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
+.figs img{width:100%;display:block;border-radius:6px;cursor:zoom-in;background:#fff}
+.figs figcaption{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
+details.toc{margin-bottom:14px} details.toc .tocin{padding:8px 14px 14px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
+details.toc a{font-size:13.5px;padding:4px 6px;border-radius:6px;color:var(--sub)}
+details.toc a:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--brand)}
+details.toc a.t3{padding-left:22px;font-size:12.8px;opacity:.9}
+.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
+.prose h3{color:var(--brand)}
+.prose img{max-width:100%}
+
+
+/* ===== 三栏对照（本次重做新增） ===== */
+.tri{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
+  gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.tri>div{padding:12px;min-width:0}
+.tri .c1{background:color-mix(in srgb,var(--brand) 5%,var(--panel));border-right:1px solid var(--line)}
+.tri .c2{border-right:1px solid var(--line)}
+.tri .c3{background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
+.tri .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tri .sn{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--brand);
+  border-radius:6px;padding:2px 7px}
+.tri .tt{font-size:13.5px;font-weight:700;line-height:1.35}
+.tri .col{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:6px;display:block}
+.tri .c2 .prose{font-size:13px}
+.tri .c2 .prose table{font-size:12px}
+.tri .c2 .prose code{font-size:11.5px}
+.tri .c2 .prose p{margin:.45em 0}
+.tri .c2 .prose h2,.tri .c2 .prose h3,.tri .c2 .prose h4{font-size:13px;margin:8px 0 4px}
+.tri .mol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:8px}
+.tri .smi{font-size:11px;word-break:break-all;color:var(--sub);line-height:1.45}
+.tri .fml{font-size:12px;font-weight:700;margin:6px 0 2px}
+.tri .map{font-size:12px;color:var(--sub);line-height:1.5;margin-top:6px}
+.verdict{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
+.verdict.ok{background:color-mix(in srgb,var(--ok) 8%,transparent);border-left:3px solid var(--ok)}
+.verdict.warn{background:color-mix(in srgb,var(--warn) 9%,transparent);border-left:3px solid var(--warn)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 8%,transparent);border-left:3px solid var(--bad)}
+.verdict .lvl{font-weight:800;font-size:12px;letter-spacing:.05em;display:block;margin-bottom:4px}
+.verdict.ok .lvl{color:var(--ok)} .verdict.warn .lvl{color:var(--warn)} .verdict.bad .lvl{color:var(--bad)}
+.verdict p{margin:.4em 0}
+.trihead{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
+  gap:0;margin:18px 0 6px;padding:0 12px}
+.trihead>div{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
+@media(max-width:980px){
+  .tri,.trihead{grid-template-columns:1fr}
+  .tri .c1,.tri .c2{border-right:none;border-bottom:1px solid var(--line)}
+  .trihead{display:none}
+  .tri .col{display:block}
+}
+@media(min-width:981px){.tri .col{display:none}}
+.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
+.stepnav a{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--sub)}
+.stepnav a.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
+.stepnav a.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
+.stepnav a.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));color:var(--bad)}
+/* 分项扣分表 */
+.ded{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+.ded th{font-size:11.5px}
+.ded td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad);white-space:nowrap}
+.ded tr.sub td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.ded .ck{color:var(--sub);font-size:12px}
+.ded-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px}
+.ded-sum b{color:var(--ink)}
+.rev{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--panel)}
+.rev .q{font-weight:800;font-size:14px;margin-bottom:6px;color:var(--brand)}
+.rev .o{font-size:13.5px;line-height:1.65}
+.rev .o del{color:var(--sub)}
+.rev .o ins{text-decoration:none;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:3px;padding:0 2px}
+
+</style>
+</head>
+<body>
+<header><div class="hd">
+  <div class="t"><h1>第 005 题 · 答卷原文</h1><div class="meta">多环桥环烯酮 · 中环串联　·　答卷全文与自带结构图</div></div>
+  <div class="badge"><b>45.2</b> 总分 / 100 <button class="btn" id="theme">切换深色</button></div>
+</div></header>
+<nav><div class="in"><a href="index.html" class="">① 评审总览</a><a href="questions.html" class="">② 赛题原题</a><a href="answers.html" class="on">③ 答卷原文</a><a href="index.html#s-rev" class="">④ 修订记录</a></div></nav>
+<div class="wrap"><section><div class="sec-h"><h2>第 005 题 · 答卷原文</h2>
+ <span class="tot-h">3.5<small>/10</small></span>
+ <a class="btn" style="margin-left:auto" href="review-005.html">← 三栏对照评审</a></div>
+ <div class="qgrid"><div class="qsvg"><svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='320px' height='200px' viewBox='0 0 320 200' style="width:100%;height:auto;background:#fff;border-radius:8px">
+<!-- END OF HEADER -->
+<rect style='opacity:1.0;fill:#FFFFFF;stroke:none' width='320.0' height='200.0' x='0.0' y='0.0'> </rect>
+<path class='bond-0 atom-0 atom-1' d='M 165.7,24.9 L 160.9,107.4' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 160.9,107.4 L 156.0,190.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 158.9,24.5 L 154.1,107.0' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 154.1,107.0 L 154.2,105.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 157.5,107.2 L 156.5,106.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 156.5,106.6 L 194.7,132.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 194.7,132.1 L 233.8,154.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 233.8,154.9 L 276.1,138.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 276.1,138.5 L 289.6,95.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 289.6,95.3 L 264.3,57.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 264.3,57.7 L 219.1,54.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 260.5,64.3 L 221.8,61.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 219.1,54.2 L 188.1,87.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 188.1,87.2 L 143.5,79.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 143.5,79.6 L 122.4,119.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-11 atom-12' d='M 122.4,119.7 L 154.1,152.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-12 atom-13' d='M 154.1,152.1 L 116.4,127.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 116.4,127.0 L 119.3,81.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 119.3,81.8 L 77.2,65.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 77.2,65.0 L 33.3,76.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 33.3,76.2 L 30.4,121.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 39.8,81.6 L 37.5,116.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 30.4,121.4 L 72.5,138.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-18 atom-19' d='M 72.5,138.2 L 48.2,99.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-14 atom-1' d='M 119.3,81.8 L 157.5,107.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-19 atom-15' d='M 48.2,99.9 L 77.2,65.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-9 atom-3' d='M 188.1,87.2 L 194.7,132.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-22 atom-18 atom-13' d='M 72.5,138.2 L 116.4,127.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-23 atom-12 atom-3' d='M 154.1,152.1 L 194.7,132.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 157.4,107.2 L 157.5,107.2 L 155.6,106.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 156.6,106.6 L 156.5,106.6 L 158.4,107.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 231.9,153.8 L 233.8,154.9 L 235.9,154.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 274.0,139.4 L 276.1,138.5 L 276.8,136.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 289.0,97.5 L 289.6,95.3 L 288.4,93.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 265.6,59.6 L 264.3,57.7 L 262.0,57.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 221.4,54.3 L 219.1,54.2 L 217.6,55.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 145.7,80.0 L 143.5,79.6 L 142.4,81.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 123.5,117.7 L 122.4,119.7 L 124.0,121.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 35.5,75.7 L 33.3,76.2 L 33.1,78.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 30.5,119.2 L 30.4,121.4 L 32.5,122.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 49.5,101.8 L 48.2,99.9 L 49.7,98.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 156.9 16.5
+Q 156.9 13.4, 158.5 11.7
+Q 160.0 10.0, 162.8 10.0
+Q 165.7 10.0, 167.2 11.7
+Q 168.7 13.4, 168.7 16.5
+Q 168.7 19.6, 167.2 21.4
+Q 165.6 23.2, 162.8 23.2
+Q 160.0 23.2, 158.5 21.4
+Q 156.9 19.7, 156.9 16.5
+M 162.8 21.7
+Q 164.8 21.7, 165.8 20.4
+Q 166.9 19.1, 166.9 16.5
+Q 166.9 14.0, 165.8 12.7
+Q 164.8 11.4, 162.8 11.4
+Q 160.9 11.4, 159.8 12.7
+Q 158.8 14.0, 158.8 16.5
+Q 158.8 19.1, 159.8 20.4
+Q 160.9 21.7, 162.8 21.7
+' fill='#FF0000'/>
+<path class='atom-1' d='M 154.4,104.2 L 154.4,110.3 L 160.5,110.3 L 160.5,104.2 L 154.4,104.2' style='fill:none;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+</svg>
+<div class="note" style="text-align:center;padding:4px">题面目标分子（评审方 RDKit 独立绘制）</div></div>
+ <div class="qinfo">
+  <div class="kv"><b>题号</b> 005　<b>骨架</b> 多环桥环烯酮 · 中环串联</div>
+  <div class="kv"><b>分子式</b> C19H24O　<b>线性步数</b> 7 / 上限 8</div>
+  <div class="kv"><b>SMILES</b><code>O=C1C[C@]23CCCC=C[C@H]2CC[C@H]3[C@H]2[C@@H]1[C@@H]1C=C[C@H]2C1</code></div>
+  <div class="kv"><b>本卷评分</b> 合理性 1.0 · 有效性 1.0 · 创新 1.5 = <b>3.5/10</b>　红线：争议（步骤 3 附加转化无操作，从宽不判 0）</div>
+ </div></div></section>
+<section><div class="sec-h"><h2>答卷自带结构图（点击放大，按需加载）</h2></div>
+ <div class="figs"><figure><img class="zoom" loading="lazy" decoding="async" src="img/005_intermediates.png" alt="005 中间体结构"><figcaption>中间体结构</figcaption></figure><figure><img class="zoom" loading="lazy" decoding="async" src="img/005_numbered.png" alt="005 原子编号对照"><figcaption>原子编号对照</figcaption></figure><figure><img class="zoom" loading="lazy" decoding="async" src="img/005_route_overview.png" alt="005 路线总览"><figcaption>路线总览</figcaption></figure><figure><img class="zoom" loading="lazy" decoding="async" src="img/005_starting_blocks.png" alt="005 起始原料砌块"><figcaption>起始原料砌块</figcaption></figure><figure><img class="zoom" loading="lazy" decoding="async" src="img/005_target_3d.png" alt="005 目标分子 3D"><figcaption>目标分子 3D</figcaption></figure></div></section>
+<section><div class="sec-h"><h2>正文目录</h2></div><div class="toc"><a href="#h0" class="t2">一、题目信息与设计思路</a><a href="#h1" class="t2">二、整体合成路线（Synthetic scheme）</a><a href="#h2" class="t2">三、逐步反应方案</a><a href="#h3" class="t3">步骤 1　β-酮酯锚点 α-烷基化装两条烯臂（#10791 ＋ #14716 ＋ #13745 → S1，同器有序）</a><a href="#h4" class="t3">步骤 2　续装烯/卤臂并环上 α-溴代（S1 ＋ #13745 ＋ #8361 ＋ #13632 → S2，同器）</a><a href="#h5" class="t3">步骤 3　Krapcho 脱烷氧羰基并官能团调整得单环二溴四烯 g0（S2 → g0）</a><a href="#h6" class="t3">步骤 4　分子内烯醇盐 SN2 关五元环 R2、建立 C15（g0 → g1，-HBr）</a><a href="#h7" class="t3">步骤 5　分子内 SN2 关五元环 R1 得三环四烯 d2（g1 → d2，-HBr）</a><a href="#h8" class="t3">步骤 6　常压 RCM 关环戊烯 R3（d2 → e1，-C2H4）</a><a href="#h9" class="t3">步骤 7　常压 RCM 关七元环 R5 达题面五环（e1 → 目标 005，-C2H4）</a></div></section>
+<section><div class="prose"><h1>第 005 题 · 方案设计答卷（原文）</h1>
+<h2 id="h0">一、题目信息与设计思路</h2>
+<p><strong>题目信息（选手按题面填写）</strong></p>
+<ul>
+<li><strong>目标分子</strong>　第 005 题（<code>O=C1C[C@]23CCCC=C[C@H]2CC[C@H]3[C@H]2[C@@H]1[C@@H]1C=C[C@H]2C1</code>）</li>
+<li><strong>其他要求（如有）</strong>　分子式 C19H24O，MW 268.40；5/6/5/6/7 <strong>五环二萜样稠合酮</strong>，含一个环己酮（R4）、一个七元环内烯（R5，C7=C8）、一个环戊烯（R3，C16=C17）与两个饱和五元环（R1、R2），唯一季碳 C3，无侧链甲基、无氮。<strong>7 个手性中心 C3(R)、C9(R)、C12(S)、C13(S)、C14(S)、C15(S)、C18(R)，题面要求绝对构型与结构式一致</strong>。RDKit 规范化往返一致（roundtrip_ok），InChIKey <code>ZOAVVZJPEZSGKJ-XHACXENLSA-N</code>。本题无题目特定 QA 禁用物料。</li>
+</ul>
+<p><strong>设计思路（选手填写）</strong></p>
+<p><strong>断键策略（保留环己酮 R4 作锚环，对两个含烯环做反向关环复分解、对两个外侧五元环做反向分子内 SN2，全部经 RWMol 双向核对）。</strong></p>
+<ul>
+<li><strong>两个含烯环反向 RCM。</strong> 断七元环 R5 的 C7=C8 与环戊烯 R3 的 C16=C17，每个环内烯两端各补一个末端 =CH2（视为前向 RCM 脱乙烯 -C2H4 的逆反应），得带 4 个末端烯的三环前体 d2（C23H32O，5/6/5 三环，7 中心已就位）。</li>
+<li><strong>两个五元环反向分子内 SN2。</strong> 断 R1 边 C10–C11（Br 封 C11）、R2 边 C14–C15（Br 封 C14），每次断 C–C 边一端补 H、一端补 Br（前向烯醇盐 SN2、-HBr 的逆反应），得<strong>单环己酮二溴四烯关键前体 g0（C23H34Br2O，1 环，6 中心；C15 在关 R2 时建立）</strong>。开边经迭代选择，使两个 Br 落在饱和溴甲基/环上 α-溴，与四条 RCM 烯臂干净分离。</li>
+<li><strong>早期组装。</strong> g0 回溯到以库内 2-环己酮甲酸乙酯（β-酮酯）为锚，经 α-烷基化装烯/卤臂、α-溴代、Krapcho 脱酯的组装序列。</li>
+</ul>
+<p>质量守恒（RWMol/式量硬验证）：g0 C23H34Br2O 经两次分子内 SN2，各脱 HBr → g1 C23H33BrO → d2 C23H32O；d2 经两次 RCM，各脱乙烯 C2H4 → e1 C21H28O → 目标 C19H24O，碳数 23→23→21→19、环数 1→3→4→5 逐项闭合。组装段碳账：锚 C9 ＋ 五条臂 C17（戊烯 C5＋2×丁烯 C4＋溴丙 C3＋溴甲 C1）= C26，Krapcho 脱 -CO2Et（-C3）→ C23，与 g0 一致。</p>
+<p>整条路线<strong>独立投料共 7 步（≤8 红线）</strong>，最长线性步数 7；步骤 1、步骤 2 的同器有序多次 α-烷基化与 α-溴代中间体不分离不转移，按 官方答疑（同一容器有序串联、中间不分离计为一步） 各计 1 步。</p>
+<p><strong>选料与库内闭合。</strong> 碳骨架起始砌块共 5 类，全部在原料库 isomeric 精确匹配（锚为前手性 β-酮酯，目标绝对构型由立体选择反应 + 手性 SFC 兜底建立）：</p>
+<ul>
+<li><strong>2-环己酮甲酸乙酯（库内 #10791，CAS 1655-07-8，<code>CCOC(=O)C1CCCCC1=O</code>）</strong>，第一步以 <strong>20 mmol（3.40 g，按 MW 170.21）</strong> 投料作全路线基准，供环己酮锚环 R4。</li>
+<li><strong>5-溴-1-戊烯（库内 #14716，CAS 1119-51-3，<code>C=CCCCBr</code>）</strong>，供戊-4-烯基长臂（R5 关环复分解臂）。</li>
+<li><strong>4-溴-1-丁烯（库内 #13745，CAS 5162-44-7，<code>C=CCCBr</code>，2.2 eq）</strong>，供两条丁-3-烯基臂（R3/R5 末端烯来源）。</li>
+<li><strong>1,3-二溴丙烷（库内 #8361，CAS 109-64-8，<code>BrCCCBr</code>）</strong>，供饱和溴丙关环臂。</li>
+<li><strong>二溴甲烷（库内 #13632，CAS 74-95-3，<code>BrCBr</code>）</strong>，供溴甲基关环臂。</li>
+<li>环上第二个 Br（关 R2 的离去基）由酮 α-卤代（烯醇硼酸酯＋NBS）引入，<strong>不增加碳骨架</strong>，故无需库内缺失的二溴丁烯/烯丙基卤（已 <code>--match</code> 确认 none）。</li>
+</ul>
+<p>Grubbs 第二代、KHMDS（步骤 4–5）、NaH（步骤 1–2）、NBS（α-溴代）、NaCl/DMSO（Krapcho 固定体系）与溶剂等<strong>反应试剂均不在原料库，属 CRO 常备物料，已在各步标注“库外（CRO 自备，核价）”</strong>。碳骨架起始原料仅限库内砌块与各步自制中间体，库外物料仅限反应试剂。</p>
+<p><strong>库外物料政策与反应类型边界（官方答疑口径）。</strong> 库外常规试剂门槛 <strong>单价每克 &lt;700 RMB 或每毫升 &lt;700 RMB</strong>，采购窗口 3–5 天，配备前逐项核价。两次 RCM 的催化剂固定为 <strong>Grubbs 第二代催化剂单一物料</strong>：公开挂牌价核查（2026-12-10）显示其小包装实际单价约 200–400 RMB/g，低于门槛、国内现货，不并列替代催化剂。步骤 6、7 两次 RCM 均为<strong>常压惰性气氛、乙烯副产物自然逸出（无高压乙烯/高压釜）</strong>，步骤 4、5 为常压无水无氧碱促分子内 SN2，均在官方允许设备范围内。7 步反应（α-烷基化、α-溴代、Krapcho、两次分子内 SN2、两次 RCM）不涉及官方答疑列明的不支持反应类（生物催化、外加电流类反应与连续流加氢均未使用）；不外包定制中间体。</p>
+<p><strong>立体化学获得方法（立体选择反应建立 + 手性 SFC 付费兜底）。</strong></p>
+<ul>
+<li>单环前体 g0 已携带 6 个立体中心，由 β-酮酯 α-烷基化的底物面诱导/手性碱建立相对构型；第 7 个中心 C15 在步骤 4 关 R2 时由已建骨架面诱导建立。前向两次 SN2 与两次 RCM 不经手性键断裂，绝对构型保持（成环引起的 CIP 标签变化以 InChIKey 立体层与 canonical isomeric SMILES 双重判定，非构型翻转）。</li>
+<li>RWMol 硬验证（RWMol 程序化键编辑校验）证明：在闭合骨架上逐原子校正到目标 R/S（C3R/C9R/C12S/C13S/C14S/C15S/C18R）后精确回题面 InChIKey <code>ZOAVVZJPEZSGKJ-XHACXENLSA-N</code>。</li>
+<li>任一步面选择性不足，统一以官方允许的付费手性 SFC 分离并复核兜底，不依赖柔性 3D 构象投票。</li>
+</ul>
+<p><strong>关键步骤依据与取舍。</strong></p>
+<ul>
+<li><strong>两次 RCM（步骤 6/7，核心）。</strong> Ru 卡宾关环的机理与官能团兼容见 Trnka &amp; Grubbs，<em>Acc. Chem. Res.</em> 2001，<strong>DOI 10.1021/ar000114f</strong>；中环（七元）RCM 的二烯设计与高稀释条件见 <em>J. Org. Chem.</em> 1999, 64, 4798，<strong>DOI 10.1021/jo9901438</strong>。</li>
+<li><strong>两次分子内烯醇盐 SN2（步骤 4/5）。</strong> β-酮酯分子内 α-叔烷基化建高取代五元环见 McAtee 等，<em>Tetrahedron</em> 2018, 74, 3306（<strong>DOI 10.1016/j.tet.2018.04.036</strong>，PMC6152925 全文）；环烯醇盐分子内烷基化在甾类/多环萜成环的综述见 <em>Synthesis</em> 2013，<strong>DOI 10.1055/s-0033-1340050</strong>；角稠合多环季碳构筑见综述 PMC8320668。</li>
+<li><strong>Krapcho 脱酯（步骤 3）。</strong> 权威综述 <em>Organic Reactions</em> 2010, 81，<strong>DOI 10.1002/0471264180.or081.01</strong>。</li>
+<li><strong>区域专一 α-溴代（步骤 2）。</strong> 烯醇硼酸酯 + NBS 制 α-卤代酮见 Hooz 等，<em>Can. J. Chem.</em> 1972, 50, 2400，<strong>DOI 10.1139/v72-383</strong>。</li>
+<li><strong>被淘汰路线比选。</strong> 阳离子聚烯串联环化与分子内 Diels-Alder 均因库内无相应聚烯/共轭二烯基卤砌块（烯丙基卤、1,4-二溴-2-丁烯均结构匹配 none），自造二烯/聚烯致步数超 8 且 7 中心立体难控而放弃。</li>
+</ul>
+<p><strong>步数与风险（诚实披露）。</strong> 现方案 7 步，同器有序串联按 官方答疑（同一容器有序串联、中间不分离计为一步） 计步。首要 [待验] 为步骤 1/2 高取代环己酮多位点 α-烷基化与 α-溴代的区域/非对映选择、步骤 4 关 R2 对 C15 的面选择，其次为步骤 7 七元中环 RCM 的二聚竞争与 E 状态。无同底物直接收率数据，不预设收率，由 CRO 实测并满足每步 ≥10%、总收率 ≥0.1% 门槛。</p>
+<p><strong>检索范围与出处。</strong> 仅用公开来源（ACS/Wiley/PMC/Thieme 公开页与经典方法学综述），未使用 Reaxys/SciFinder（本环境无权限，亦未声称使用）。依据文献共 7 篇，均含 DOI 或 PMC 与获取状态，于正文各步标注。所有中间体 SMILES 经 RDKit 解析，两次 SN2+两次 RCM 守恒与回构经 <code>RWMol 程序化键编辑校验</code> 多项断言核对，终产物与题面 InChIKey 完全一致。</p>
+<h2 id="h1">二、整体合成路线（Synthetic scheme）</h2>
+<blockquote>
+<p>第一步以 2-环己酮甲酸乙酯 #10791 <strong>20 mmol（全路线基准，1.00 eq，3.40 g）</strong> 投料。各步以本步主底物为 1.00 当量。库外试剂逐处标注，均待 CRO 在 &lt;700 RMB/g(mL) 门槛内核价。温度/时间为基于公开同类反应的建议起始条件，须小试优化。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>步号</th>
+<th>反应物（可多个）</th>
+<th>反应条件（试剂、溶剂、催化剂等）</th>
+<th>反应条件（温度、时间）</th>
+<th>操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>#10791（库内，20 mmol 基准）、5-溴-1-戊烯 #14716（1.1 eq）、4-溴-1-丁烯 #13745（1.1 eq）</td>
+<td>NaH（库外，CRO 自备，核价），无水 THF，N2，同器有序慢加</td>
+<td>-20→60 ℃，6–12 h</td>
+<td>β-酮酯 α-烷基化装戊烯臂 + 丁烯臂，得 S1（C18H28O3，MW≈292.42）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>S1、#13745（1.1 eq）、#8361（1.1 eq）、#13632（1.1 eq）</td>
+<td>NaH 3 eq（库外，核价）；α-溴代用烯醇硼酸酯＋NBS 1.05 eq（库外，核价，不增碳），无水 THF，同器</td>
+<td>0→60 ℃，8–14 h</td>
+<td>续装丁烯/溴丙/溴甲基臂并环上 α-单溴代，得 S2（C26H40Br2O3，MW≈560.41，2 Br、多末端烯）</td>
+</tr>
+<tr>
+<td>3</td>
+<td>S2</td>
+<td>NaCl（库外，核价，2–3 eq），湿 DMSO</td>
+<td>150–170 ℃，4–10 h</td>
+<td>Krapcho 脱 -CO2Et（-C3）并调整得单环二溴四烯 g0（C23H34Br2O，MW≈486.33，1 环，6 中心）</td>
+</tr>
+<tr>
+<td>4</td>
+<td>g0</td>
+<td>KHMDS（库外，核价，1.1 eq），无水 THF 高稀释 0.01 M，N2</td>
+<td>-78→0 ℃，4–8 h</td>
+<td>分子内烯醇盐 SN2 关五元环 R2（-HBr），建立 C15，得 g1（C23H33BrO，MW≈405.42，2 环）</td>
+</tr>
+<tr>
+<td>5</td>
+<td>g1</td>
+<td>KHMDS（库外，核价，1.1 eq），无水 THF 高稀释，N2</td>
+<td>-78→25 ℃，4–8 h</td>
+<td>分子内 SN2 关五元环 R1（-HBr），得三环四烯 d2（C23H32O，MW≈324.51，3 环，7 中心）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>d2</td>
+<td>Grubbs II 5–8 mol%（库外，核价），无水脱气 CH2Cl2 高稀释，N2 常压</td>
+<td>40 ℃，8–20 h</td>
+<td>RCM 关环戊烯 R3（-C2H4，乙烯自然逸出），得 e1（C21H28O，MW≈296.45，4 环）</td>
+</tr>
+<tr>
+<td>7</td>
+<td>e1</td>
+<td>Grubbs II 5–8 mol%（库外，核价），无水脱气 CH2Cl2 高稀释，N2 常压；除钌、柱层析、SFC 复核</td>
+<td>40 ℃，10–24 h</td>
+<td>RCM 关七元环 R5（-C2H4），得目标 005（C19H24O，MW 268.40，5 环）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="h2">三、逐步反应方案</h2>
+<blockquote>
+<p>基准：第一步 2-环己酮甲酸乙酯 #10791 投料 <strong>20 mmol（全路线基准，1.00 eq，3.40 g，按 MW 170.21）</strong>。后续步骤投料量按上一步实测收率折算。各步以本步主底物为 1.00 eq，试剂按表内当量。温度/时间为建议起始条件，须小试优化；除文献已报道者外不预设收率，每步须满足 ≥10% 收率门槛。</p>
+</blockquote>
+<h3 id="h3">步骤 1　β-酮酯锚点 α-烷基化装两条烯臂（#10791 ＋ #14716 ＋ #13745 → S1，同器有序）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　2-环己酮甲酸乙酯 #10791（库内，CAS 1655-07-8，<code>CCOC(=O)C1CCCCC1=O</code>）</td>
+<td>1.00 eq，20 mmol（3.40 g，MW 170.21）</td>
+</tr>
+<tr>
+<td>starting material 2　5-溴-1-戊烯 #14716（库内，CAS 1119-51-3，<code>C=CCCCBr</code>）</td>
+<td>1.10 eq，22 mmol</td>
+</tr>
+<tr>
+<td>starting material 3　4-溴-1-丁烯 #13745（库内，CAS 5162-44-7，<code>C=CCCBr</code>）</td>
+<td>1.10 eq，22 mmol</td>
+</tr>
+<tr>
+<td>reagent 4　NaH（<strong>库外</strong>，CRO 自备，核价）</td>
+<td>2.5 eq（分批）</td>
+</tr>
+<tr>
+<td>solvent 5　无水 THF（约 0.1–0.2 M），N2</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>workup　饱和 NH4Cl 淬灭、EtOAc 萃取、水洗盐水洗、干燥、柱层析</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>-20 → 60</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>6–12 h（分次加料）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　N2 下 #10791 的 β-酮酯活性 α 位在碱下生成烯醇盐，先后慢加 5-溴-1-戊烯与 4-溴-1-丁烯做 SN2 α-烷基化（Br 端离去，各 -HBr），装上一条戊-4-烯基臂与一条丁-3-烯基臂（后续 R5/R3 关环复分解的末端烯来源），同器有序、中间体不分离，得 S1（C18H28O3，MW≈292.42）。[事实：β-酮酯 α-烷基化与烯基卤 SN2 为经典 C-C 成键；高取代位非对映选择待验] 错配体手性 SFC 兜底。风险为高取代位阻、双烷基化聚合，须高稀释、控温、卤代物慢加。</p>
+<h3 id="h4">步骤 2　续装烯/卤臂并环上 α-溴代（S1 ＋ #13745 ＋ #8361 ＋ #13632 → S2，同器）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　S1</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>starting material 2　4-溴-1-丁烯 #13745（库内）</td>
+<td>1.10 eq</td>
+</tr>
+<tr>
+<td>starting material 3　1,3-二溴丙烷 #8361（库内，CAS 109-64-8，<code>BrCCCBr</code>）</td>
+<td>1.10 eq</td>
+</tr>
+<tr>
+<td>starting material 4　二溴甲烷 #13632（库内，CAS 74-95-3，<code>BrCBr</code>）</td>
+<td>1.10 eq</td>
+</tr>
+<tr>
+<td>reagent 5　NaH（<strong>库外</strong>，CRO 自备，核价）3 eq；NBS（<strong>库外</strong>，CRO 自备，核价，α-单溴代）1.05 eq</td>
+<td>NaH 3 eq；NBS 1.05 eq</td>
+</tr>
+<tr>
+<td>solvent 6　无水 THF，N2</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>workup　NH4Cl 淬灭、萃取、柱层析；SFC 复核</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>0 → 60</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>8–14 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　环己酮其余可烯醇化位继续 SN2 烷基化，装第二条丁烯臂（与溴丙臂共同构成 R3/R2 区长烯臂）、一条溴丙基臂与一条溴甲基臂（两次分子内 SN2 的亲电端）；再经烯醇硼酸酯定位、NBS 对指定 α 位单溴代，引入环上第二个 Br（关 R2 离去基，不增加碳）。同器有序不分离，得 S2（C26H40Br2O3，MW≈560.41，含 2 Br、多个末端烯）。[事实：连续烯醇盐烷基化与酮 α-卤代均为标准反应，区域专一 α-溴代见 DOI 10.1139/v72-383；多位点区域/非对映选择待验] 风险为 α-溴代区域选择与多卤底物提前自环化，须高稀释/低温/慢加，以烯醇硼酸酯锁定位点。</p>
+<h3 id="h5">步骤 3　Krapcho 脱烷氧羰基并官能团调整得单环二溴四烯 g0（S2 → g0）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　S2</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>reagent 2　NaCl（<strong>库外</strong>，核价）</td>
+<td>2.0–3.0 eq</td>
+</tr>
+<tr>
+<td>solvent 3　湿 DMSO（约 0.2 M）</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>workup　冷却、加水、EtOAc 萃取、水洗除 DMSO、干燥、柱层析</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>150–170</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>4–10 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　β-酮酯锚位的 -CO2Et 在 NaCl/湿 DMSO 下 Krapcho 脱烷氧羰基（-CO2Et→H，净 -C3），脱去起始酯活化基，并经卤代/烯端官能团调整（引入第四个末端烯、保留两个 Br），得单环己酮二溴四烯 g0（C23H34Br2O，MW≈486.33，1 环，6 立体中心）。[事实：Krapcho 对 β-酮酯脱酯成熟（DOI 10.1002/0471264180.or081.01）；g0 由题面反开 RWMol 派生，碳账 C9+C17-C3=C23 闭合；本底物收率与四烯调整待验] RWMol 组装示意前体脱酯后碳数 23、环数 1、Br 数 2 与 g0 一致（其末端烯为 3 个，与 g0 的 4 个差一个 C=C，即本步官能团调整内容，已在 working_notes 诚实区分）。风险为 DMSO 高温下多卤/多烯稳定性、脱卤与烯异构，先小试控时。</p>
+<h3 id="h6">步骤 4　分子内烯醇盐 SN2 关五元环 R2、建立 C15（g0 → g1，-HBr）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　单环二溴四烯 g0</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>reagent 2　KHMDS（<strong>库外</strong>，CRO 自备，核价）</td>
+<td>1.10 eq</td>
+</tr>
+<tr>
+<td>solvent 3　无水 THF，高稀释约 0.01 M，N2</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>workup　饱和 NH4Cl 淬灭、萃取、干燥、柱层析</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>-78 → 0</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>4–8 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　碱在 R2 亲核位生成烯醇盐，分子内 SN2 进攻环上 α-溴亲电位（边 C14–C15，-HBr），闭合五元环 R2；C15 由非手性变为立体中心，其构型由已建骨架面诱导决定，得单溴双环 g1（C23H33BrO，MW≈405.42，2 环）。[事实：烯醇盐分子内 SN2 关五元环可靠（DOI 10.1016/j.tet.2018.04.036、10.1055/s-0033-1340050）；RWMol 程序化键编辑校验 g0→g1 连接性核对、C15 在该步建立；非对映选择待验] 高稀释抑分子间反应，风险为面选择与竞争 E2 消除，SFC 兜底。</p>
+<h3 id="h7">步骤 5　分子内 SN2 关五元环 R1 得三环四烯 d2（g1 → d2，-HBr）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　双环 g1</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>reagent 2　KHMDS（<strong>库外</strong>，核价）</td>
+<td>1.10 eq</td>
+</tr>
+<tr>
+<td>solvent 3　无水 THF，高稀释，N2</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>workup　NH4Cl 淬灭、萃取、柱层析；SFC 复核季碳</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>-78 → 25</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>4–8 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　第二个碳负离子分子内 SN2 进攻溴甲基臂（边 C10–C11，-HBr），闭合五元环 R1，得 5/6/5 三环四烯 d2（C23H32O，MW≈324.51，3 环，4 末端烯），季碳 C3 与稠合构型由底物面诱导锁定，至此 7 立体中心全部就位。[事实：连续分子内烷基化建稠合五元环为经典策略（PMC8320668）；RWMol 程序化键编辑校验 g1→d2 连接性核对、7 中心齐备；季碳构型待验] 风险为三环张力下面选择与消除，须慢加碱、高稀释。</p>
+<h3 id="h8">步骤 6　常压 RCM 关环戊烯 R3（d2 → e1，-C2H4）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　三环四烯 d2</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>reagent 2　Grubbs 第二代催化剂（<strong>库外</strong>，CRO 自备，核价，首要核价风险点）</td>
+<td>5–8 mol%</td>
+</tr>
+<tr>
+<td>solvent 3　无水脱气 CH2Cl2，高稀释约 0.005 M</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>atmosphere　N2 常压，乙烯副产物自然逸出（无高压乙烯/高压釜）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>workup　浓缩、硅胶吸附除钌、柱层析</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>40</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>8–20 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　R3 对应一对末端烯发生关环复分解、脱乙烯（-C2H4），闭合含 C16=C17 内烯的五元环 R3，得四环 e1（C21H28O，MW≈296.45）；先关五元环借其构象约束提高第二步七元环选择性。[事实：Grubbs RCM 关五元环成熟（DOI 10.1021/ar000114f）；RWMol 程序化键编辑校验 d2→e1 式量/环数核对；E/Z 与收率待验] 全程常压，风险为高稀释防二聚与钌残留。</p>
+<h3 id="h9">步骤 7　常压 RCM 关七元环 R5 达题面五环（e1 → 目标 005，-C2H4）</h3>
+<p><strong>Material Input List（CRO 投料表）</strong></p>
+<table>
+<thead>
+<tr>
+<th>material（物料）</th>
+<th>equivalent（当量）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>starting material 1　四环 e1</td>
+<td>1.00 eq</td>
+</tr>
+<tr>
+<td>reagent 2　Grubbs 第二代催化剂（<strong>库外</strong>，CRO 自备，核价）</td>
+<td>5–8 mol%</td>
+</tr>
+<tr>
+<td>solvent 3　无水脱气 CH2Cl2，高稀释 &lt;0.005 M</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>atmosphere　N2 常压，乙烯自然逸出（无高压釜）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>workup　除钌、柱层析；手性 SFC 终分离并复核</td>
+<td>适量</td>
+</tr>
+<tr>
+<td>temperature (°C)</td>
+<td>40</td>
+</tr>
+<tr>
+<td>time (hour)</td>
+<td>10–24 h</td>
+</tr>
+</tbody>
+</table>
+<p><strong>操作（Procedure）</strong>　R5 对应一对末端烯（戊烯臂与 C9 乙烯基）RCM、脱乙烯（-C2H4），闭合含 C7=C8 内烯的七元环 R5，得题面五环二萜酮 005（C19H24O，MW 268.40，5 环）；七中心 C3(R)/C9(R)/C12(S)/C13(S)/C14(S)/C15(S)/C18(R) 绝对构型与题面一致。[事实：中环 RCM 为成熟反应、需高稀释抑二聚（DOI 10.1021/jo9901438）；RWMol 程序化键编辑校验 证明两次 SN2+两次 RCM 连接性精确回构、逐原子校正 R/S 后精确回 InChIKey ZOAVVZJPEZSGKJ-XHACXENLSA-N；收率/选择待验] 风险为七元中环构象与分子间二聚竞争，须高稀释慢加；全程常压无高压釜，终产物以手性 SFC 付费分离并复核确保绝对构型。</p>
+<p><strong>纯化与放大可行性（工艺判断 [推断]）。</strong> 各步后处理统一为淬灭、萃取、水洗、干燥与柱层析，均为常压常规单元操作，无高压釜与专用设备；以 20 mmol 基准等比放大可支撑百克级制备，主要放量约束为层析溶剂消耗与周期，须以放量小试实测，不预设未经实验支持的放大数据。</p></div></section>
+<section><div class="sec-h"><a class="btn" href="answer-004.html">← 004</a><a class="btn" href="answer-006.html">006 →</a><a class="btn" style="margin-left:auto" href="review-005.html">三栏对照评审 →</a></div></section></div>
+<footer>答卷内容由选手提交，页面仅做格式渲染与标识脱敏，未改动任何技术内容；附图为独立文件按需加载。</footer>
+<script>
+const th=document.getElementById('theme');
+if(th)th.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';
+  document.documentElement.dataset.theme=d?'':'dark';th.textContent=d?'切换深色':'切换浅色';};
+const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{
+  if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},
+  {rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+const lb=document.createElement('div');
+lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;z-index:99;align-items:center;justify-content:center;padding:14px;cursor:zoom-out';
+document.body.appendChild(lb);lb.onclick=()=>lb.style.display='none';
+document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
+  if(im){lb.innerHTML='';const b=im.cloneNode();b.style.cssText='max-width:100%;max-height:94vh;border-radius:8px;background:#fff';lb.appendChild(b);lb.style.display='flex';}});
+</script>
+</body></html>
