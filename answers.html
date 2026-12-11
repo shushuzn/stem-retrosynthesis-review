@@ -1,237 +1,29 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>答卷原文目录 · 第 001–010 题</title>
-<style>
-
-:root{
-  --bg:#f5f6f8; --panel:#fff; --ink:#12161f; --sub:#4a5568; --line:#d9dee7;
-  --brand:#1463ff; --ok:#0a7d43; --warn:#8a5a00; --bad:#c62828;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
-  --radius:14px;
-}
-[data-theme="dark"]{
-  --bg:#0e1117; --panel:#161b25; --ink:#e8ecf3; --sub:#9aa6ba; --line:#262d3b;
-  --brand:#6ea8ff; --ok:#38c172; --warn:#e0a845; --bad:#ff6b6b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
-a{color:var(--brand);text-decoration:none}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;
-  background:rgba(127,127,127,.15);padding:.1em .35em;border-radius:4px;word-break:break-all}
-h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
-h2{font-size:20px;margin-top:8px}
-h3{font-size:16px}
-
-/* header */
-header{background:linear-gradient(180deg,rgba(20,99,255,.10),transparent);
-  border-bottom:1px solid var(--line);margin-bottom:22px}
-.hd{max-width:1080px;margin:0 auto;padding:26px 16px 16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.hd .t{flex:1 1 420px}
-.hd h1{font-size:24px;letter-spacing:-.2px}
-.hd .meta{color:var(--sub);font-size:13px;margin-top:6px}
-.badge{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:12px;color:var(--sub);box-shadow:var(--shadow)}
-.badge b{color:var(--ink);font-size:14px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:20px}
-nav .in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;font-size:13px;color:var(--sub);padding:6px 10px;border-radius:8px}
-nav a.on{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
-
-section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
-.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sec-h .n{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.08em}
-.note{color:var(--sub);font-size:13px}
-.grid{display:grid;gap:12px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
-
-/* KPI */
-.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:
-  linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,transparent),transparent)}
-.kpi .v{font-size:30px;font-weight:750;letter-spacing:-.5px}
-.kpi .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
-.kpi .d{font-size:13px;color:var(--sub);margin-top:4px}
-.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--brand)}
-
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;font-size:12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr:hover td{background:color-mix(in srgb,var(--brand) 4%,transparent)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.scorebar{position:relative;height:16px;border-radius:4px;background:var(--line);min-width:90px;overflow:hidden}
-.scorebar>span{position:absolute;inset:0 auto 0 0;border-radius:4px}
-.sA{background:linear-gradient(90deg,#1463ff,#5b8def)} .sB{background:linear-gradient(90deg,#0a7d43,#4bab6a)}
-.sC{background:linear-gradient(90deg,#8a5a00,#c9a24b)} .sD{background:linear-gradient(90deg,#c62828,#ef7676)}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
-.tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
-.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent)}
-.tag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,transparent)}
-
-/* cards */
-.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel)}
-.card-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer}
-.card-h .q{font-size:18px;font-weight:750}
-.card-h .tot{margin-left:auto;font-size:22px;font-weight:750}
-.card-h .tot small{font-size:12px;color:var(--sub);font-weight:600}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chev{transition:.2s;color:var(--sub)} .card.open .chev{transform:rotate(90deg)}
-.cbody{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.card.open .cbody{display:block}
-.blk{margin:8px 0}
-.blk .lab{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
-ul{margin:6px 0;padding-left:20px} li{margin:4px 0}
-.fatal{border-left:3px solid var(--bad);padding:8px 10px;background:color-mix(in srgb,var(--bad) 6%,transparent);border-radius:0 8px 8px 0}
-.ref{border-left:3px solid var(--brand);padding:8px 10px;background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-
-/* callouts */
-.call{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.call.bad{border-left-color:var(--bad)} .call.ok{border-left-color:var(--ok)}
-.call .h{font-weight:700;margin-bottom:4px}
-
-/* prose (rendered md) */
-.prose{font-size:14.5px} .prose h2{font-size:17px;margin-top:18px} .prose h3{font-size:15.5px;margin-top:16px}
-.prose h4{font-size:14px;margin-top:12px;color:var(--sub)}
-.prose table{font-size:13px} .prose code{font-size:12.5px}
-.prose ul,.prose ol{padding-left:22px}
-.prose blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-.prose pre{background:rgba(127,127,127,.12);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
-
-/* details */
-details{border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;background:var(--panel);overflow:hidden}
-details>summary{cursor:pointer;padding:12px 14px;font-weight:650;list-style:none;display:flex;gap:8px;align-items:center}
-details>summary::-webkit-details-marker{display:none}
-details>summary:before{content:"\25B8";color:var(--sub);transition:.2s}
-details[open]>summary:before{transform:rotate(90deg)}
-details .din{padding:0 14px 14px;border-top:1px solid var(--line)}
-
-/* toolbar */
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
-.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--brand);color:var(--brand)}
-.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.hidden{display:none!important}
-footer{color:var(--sub);font-size:12.5px;text-align:center;padding:18px}
-@media print{
-  nav,.tools,#theme{display:none!important}
-  body{background:#fff} section,details{break-inside:avoid;box-shadow:none}
-  .card .cbody{display:block!important} details{open:true}
-}
-
-/* sub pages */
-.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
-.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.qid{font-size:20px;font-weight:780;letter-spacing:-.4px}
-.qn{color:var(--sub);font-size:13.5px}
-.qgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:start}
-@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
-.qsvg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
-.qinfo{font-size:13.5px}
-.kv{margin:5px 0;color:var(--sub)} .kv b{color:var(--ink);font-weight:650;margin-right:5px}
-.kv code{display:inline-block;max-width:100%}
-.qthumb svg{background:#fff;border-radius:6px}
-.tot-h{margin-left:auto;font-size:26px;font-weight:780} .tot-h small{font-size:12px;color:var(--sub);font-weight:600}
-.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.figs figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
-.figs img{width:100%;display:block;border-radius:6px;cursor:zoom-in;background:#fff}
-.figs figcaption{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
-details.toc{margin-bottom:14px} details.toc .tocin{padding:8px 14px 14px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
-details.toc a{font-size:13.5px;padding:4px 6px;border-radius:6px;color:var(--sub)}
-details.toc a:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--brand)}
-details.toc a.t3{padding-left:22px;font-size:12.8px;opacity:.9}
-.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
-.prose h3{color:var(--brand)}
-.prose img{max-width:100%}
-
-
-/* ===== 三栏对照（本次重做新增） ===== */
-.tri{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.tri>div{padding:12px;min-width:0}
-.tri .c1{background:color-mix(in srgb,var(--brand) 5%,var(--panel));border-right:1px solid var(--line)}
-.tri .c2{border-right:1px solid var(--line)}
-.tri .c3{background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-.tri .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.tri .sn{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--brand);
-  border-radius:6px;padding:2px 7px}
-.tri .tt{font-size:13.5px;font-weight:700;line-height:1.35}
-.tri .col{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:6px;display:block}
-.tri .c2 .prose{font-size:13px}
-.tri .c2 .prose table{font-size:12px}
-.tri .c2 .prose code{font-size:11.5px}
-.tri .c2 .prose p{margin:.45em 0}
-.tri .c2 .prose h2,.tri .c2 .prose h3,.tri .c2 .prose h4{font-size:13px;margin:8px 0 4px}
-.tri .mol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:8px}
-.tri .smi{font-size:11px;word-break:break-all;color:var(--sub);line-height:1.45}
-.tri .fml{font-size:12px;font-weight:700;margin:6px 0 2px}
-.tri .map{font-size:12px;color:var(--sub);line-height:1.5;margin-top:6px}
-.verdict{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
-.verdict.ok{background:color-mix(in srgb,var(--ok) 8%,transparent);border-left:3px solid var(--ok)}
-.verdict.warn{background:color-mix(in srgb,var(--warn) 9%,transparent);border-left:3px solid var(--warn)}
-.verdict.bad{background:color-mix(in srgb,var(--bad) 8%,transparent);border-left:3px solid var(--bad)}
-.verdict .lvl{font-weight:800;font-size:12px;letter-spacing:.05em;display:block;margin-bottom:4px}
-.verdict.ok .lvl{color:var(--ok)} .verdict.warn .lvl{color:var(--warn)} .verdict.bad .lvl{color:var(--bad)}
-.verdict p{margin:.4em 0}
-.trihead{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;margin:18px 0 6px;padding:0 12px}
-.trihead>div{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
-@media(max-width:980px){
-  .tri,.trihead{grid-template-columns:1fr}
-  .tri .c1,.tri .c2{border-right:none;border-bottom:1px solid var(--line)}
-  .trihead{display:none}
-  .tri .col{display:block}
-}
-@media(min-width:981px){.tri .col{display:none}}
-.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
-.stepnav a{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--sub)}
-.stepnav a.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
-.stepnav a.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
-.stepnav a.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));color:var(--bad)}
-/* 分项扣分表 */
-.ded{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-.ded th{font-size:11.5px}
-.ded td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad);white-space:nowrap}
-.ded tr.sub td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.ded .ck{color:var(--sub);font-size:12px}
-.ded-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px}
-.ded-sum b{color:var(--ink)}
-.rev{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.rev .q{font-weight:800;font-size:14px;margin-bottom:6px;color:var(--brand)}
-.rev .o{font-size:13.5px;line-height:1.65}
-.rev .o del{color:var(--sub)}
-.rev .o ins{text-decoration:none;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:3px;padding:0 2px}
-
-</style>
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>答卷目录 · 第 001–010 题</title>
+<meta name="description" content="10 份答卷逐题分页浏览与三栏对照评审入口。">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header><div class="hd">
-  <div class="t"><h1>答卷原文目录 · 第 001–010 题</h1><div class="meta">10 份答卷逐题分页浏览 + 三栏对照评审</div></div>
-  <div class="badge"><b>45.2</b> 总分 / 100 <button class="btn" id="theme">切换深色</button></div>
-</div></header>
-<nav><div class="in"><a href="index.html" class="">① 评审总览</a><a href="questions.html" class="">② 赛题原题</a><a href="answers.html" class="on">③ 答卷原文</a><a href="index.html#s-rev" class="">④ 修订记录</a></div></nav>
-<div class="wrap"><section><div class="sec-h"><h2>答卷原文与逐题对照评审（10 份，分页）</h2>
- <a class="btn" style="margin-left:auto" href="index.html">← 返回评审总览</a></div>
+<div class="topbar"><div class="in">
+ <a class="brand" href="index.html"><span class="dot"></span>
+  <span class="nm">STEM 逆合成评审<small>10 份答卷 · 评委视角</small></span></a>
+ <span class="spacer"></span>
+ <a class="pill" href="index.html#s-table"><b>45.2</b> / 100</a>
+ <button class="iconbtn" id="theme" aria-label="切换深浅色" title="切换深浅色">◐</button>
+</div></div>
+<div class="subnav"><div class="in"><a href="index.html" class="">评审总览</a><a href="questions.html" class="">赛题原题</a><a href="answers.html" class="on">答卷目录</a><a href="index.html#s-rev" class="">修订记录</a></div></div>
+<div class="layout"><aside class="rail"><div><h4>本页</h4><nav><a href="#all">答卷目录</a></nav></div><div><h4>逐题（对照评审）</h4><div class="qlist"><a href="review-001.html"><span>001</span><b>7.2</b></a><a href="review-002.html"><span>002</span><b>5.2</b></a><a href="review-003.html"><span>003</span><b>5.9</b></a><a href="review-004.html"><span>004</span><b>6.2</b></a><a href="review-005.html"><span>005</span><b>3.5</b></a><a href="review-006.html"><span>006</span><b>3.0</b></a><a href="review-007.html"><span>007</span><b>3.6</b></a><a href="review-008.html"><span>008</span><b>3.8</b></a><a href="review-009.html"><span>009</span><b>3.5</b></a><a href="review-010.html"><span>010</span><b>3.3</b></a></div></div></aside><main><section class="card sec" id="all"><div class="sec-h"><span class="idx">ANSWERS</span>
+ <h2>答卷原文与逐题对照评审（10 份，分页）</h2>
+ <span class="tail"><a class="btn" href="index.html">← 返回评审总览</a></span></div>
  <p class="note">每题两页：<b>答卷原文</b>（完整正文 + 该题自带的 5 张结构图，图片按需加载）与
- <b>三栏对照评审</b>（题面结构 ↔ 答卷原文 ↔ 逐步评审意见 + 分项扣分表）。已对选手 ID 等标识做脱敏处理。</p>
- <div class="scroll"><table><thead><tr><th>题号</th><th>目标结构</th><th>骨架特征</th>
+ <b>三栏对照评审</b>（题面结构 ↔ 答卷原文 ↔ 逐步评审意见 + 分项扣分表）。已对选手 ID 等标识做脱敏处理。
+ 逐题页底部固定翻页条，可直接跳到任意一题。</p>
+ <div class="scroll"><table class="resp"><thead><tr><th>题号</th><th>目标结构</th><th>骨架特征</th>
   <th class="num">合理性</th><th class="num">有效性</th><th class="num">创新</th><th class="num">总分</th>
-  <th>0 分红线</th><th>入口</th></tr></thead><tbody><tr><td><a href="review-001.html"><b>001</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+  <th>0 分红线</th><th>入口</th></tr></thead><tbody><tr><td data-label="题号"><a href="review-001.html"><b>001</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -438,11 +230,14 @@ L 67.3 22.3
 L 68.0 22.3
 ' fill='#0000FF'/>
 </svg>
-</td><td>吗啉-2-酮 · aza-季碳 · 联苯/二芳基乙炔</td>
-  <td class="num">2.6</td><td class="num">2.5</td><td class="num">2.1</td>
-  <td class="num"><b>7.2</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-001.html">原文</a> <a class="btn" href="review-001.html">对照评审</a></td></tr><tr><td><a href="review-002.html"><b>002</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">吗啉-2-酮 · aza-季碳 · 联苯/二芳基乙炔</td>
+ <td class="num" data-label="合理性">2.6</td><td class="num" data-label="有效性">2.5</td>
+ <td class="num" data-label="创新">2.1</td><td class="num" data-label="总分"><b>7.2</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-001.html">原文</a>
+  <a class="btn sm" href="review-001.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-002.html"><b>002</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -564,11 +359,14 @@ Q 53.2 58.2, 53.8 58.9
 Q 54.3 59.6, 55.4 59.6
 ' fill='#FF0000'/>
 </svg>
-</td><td>N-甲基七元内酰胺稠合含氧双环</td>
-  <td class="num">2.0</td><td class="num">1.5</td><td class="num">1.7</td>
-  <td class="num"><b>5.2</b></td><td><span class="tag bad">争议（从宽不判 0）</span></td>
-  <td><a class="btn" href="answer-002.html">原文</a> <a class="btn" href="review-002.html">对照评审</a></td></tr><tr><td><a href="review-003.html"><b>003</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">N-甲基七元内酰胺稠合含氧双环</td>
+ <td class="num" data-label="合理性">2.0</td><td class="num" data-label="有效性">1.5</td>
+ <td class="num" data-label="创新">1.7</td><td class="num" data-label="总分"><b>5.2</b></td>
+ <td data-label="0 分红线"><span class="tag bad">争议（从宽不判 0）</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-002.html">原文</a>
+  <a class="btn sm" href="review-002.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-003.html"><b>003</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -700,11 +498,14 @@ L 61.1 75.1
 L 61.7 75.1
 ' fill='#0000FF'/>
 </svg>
-</td><td>螺[吡咯烷-3,1′-环庚-4′-烯] 仲胺</td>
-  <td class="num">2.0</td><td class="num">1.9</td><td class="num">2.0</td>
-  <td class="num"><b>5.9</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-003.html">原文</a> <a class="btn" href="review-003.html">对照评审</a></td></tr><tr><td><a href="review-004.html"><b>004</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">螺[吡咯烷-3,1′-环庚-4′-烯] 仲胺</td>
+ <td class="num" data-label="合理性">2.0</td><td class="num" data-label="有效性">1.9</td>
+ <td class="num" data-label="创新">2.0</td><td class="num" data-label="总分"><b>5.9</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-003.html">原文</a>
+  <a class="btn sm" href="review-003.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-004.html"><b>004</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -873,11 +674,14 @@ Q 99.6 57.1, 100.0 57.5
 Q 100.3 58.0, 101.0 58.0
 ' fill='#FF0000'/>
 </svg>
-</td><td>7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）</td>
-  <td class="num">2.2</td><td class="num">2.1</td><td class="num">1.9</td>
-  <td class="num"><b>6.2</b></td><td><span class="tag bad">无（rac- 相对构型符合题面）</span></td>
-  <td><a class="btn" href="answer-004.html">原文</a> <a class="btn" href="review-004.html">对照评审</a></td></tr><tr><td><a href="review-005.html"><b>005</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）</td>
+ <td class="num" data-label="合理性">2.2</td><td class="num" data-label="有效性">2.1</td>
+ <td class="num" data-label="创新">1.9</td><td class="num" data-label="总分"><b>6.2</b></td>
+ <td data-label="0 分红线"><span class="tag bad">无（rac- 相对构型符合题面）</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-004.html">原文</a>
+  <a class="btn sm" href="review-004.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-005.html"><b>005</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -947,11 +751,14 @@ Q 60.4 9.1, 61.2 9.1
 ' fill='#FF0000'/>
 <path class='atom-1' d='M 57.7,43.5 L 57.7,46.0 L 60.2,46.0 L 60.2,43.5 L 57.7,43.5' style='fill:none;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
 </svg>
-</td><td>多环桥环烯酮 · 中环串联</td>
-  <td class="num">1.0</td><td class="num">1.0</td><td class="num">1.5</td>
-  <td class="num"><b>3.5</b></td><td><span class="tag bad">争议（步骤 3 附加转化无操作，从宽不判 0）</span></td>
-  <td><a class="btn" href="answer-005.html">原文</a> <a class="btn" href="review-005.html">对照评审</a></td></tr><tr><td><a href="review-006.html"><b>006</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">多环桥环烯酮 · 中环串联</td>
+ <td class="num" data-label="合理性">1.0</td><td class="num" data-label="有效性">1.0</td>
+ <td class="num" data-label="创新">1.5</td><td class="num" data-label="总分"><b>3.5</b></td>
+ <td data-label="0 分红线"><span class="tag bad">争议（步骤 3 附加转化无操作，从宽不判 0）</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-005.html">原文</a>
+  <a class="btn sm" href="review-005.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-006.html"><b>006</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1019,11 +826,14 @@ L 101.6 29.7
 L 101.6 23.3
 ' fill='#FF0000'/>
 </svg>
-</td><td>角甲基多环醚醇</td>
-  <td class="num">0.8</td><td class="num">0.8</td><td class="num">1.4</td>
-  <td class="num"><b>3.0</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-006.html">原文</a> <a class="btn" href="review-006.html">对照评审</a></td></tr><tr><td><a href="review-007.html"><b>007</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">角甲基多环醚醇</td>
+ <td class="num" data-label="合理性">0.8</td><td class="num" data-label="有效性">0.8</td>
+ <td class="num" data-label="创新">1.4</td><td class="num" data-label="总分"><b>3.0</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-006.html">原文</a>
+  <a class="btn sm" href="review-006.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-007.html"><b>007</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1128,11 +938,14 @@ L 80.0 27.4
 ' fill='#0000FF'/>
 <path class='atom-1' d='M 60.3,45.8 L 60.3,48.3 L 62.8,48.3 L 62.8,45.8 L 60.3,45.8' style='fill:none;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
 </svg>
-</td><td>螺环内酯 · 含氮环融合</td>
-  <td class="num">1.0</td><td class="num">1.0</td><td class="num">1.6</td>
-  <td class="num"><b>3.6</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-007.html">原文</a> <a class="btn" href="review-007.html">对照评审</a></td></tr><tr><td><a href="review-008.html"><b>008</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">螺环内酯 · 含氮环融合</td>
+ <td class="num" data-label="合理性">1.0</td><td class="num" data-label="有效性">1.0</td>
+ <td class="num" data-label="创新">1.6</td><td class="num" data-label="总分"><b>3.6</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-007.html">原文</a>
+  <a class="btn sm" href="review-007.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-008.html"><b>008</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1285,11 +1098,14 @@ L 93.2 56.6
 L 93.2 52.4
 ' fill='#FF0000'/>
 </svg>
-</td><td>倍半萜内酯 · 羟基环己烯</td>
-  <td class="num">1.4</td><td class="num">1.1</td><td class="num">1.3</td>
-  <td class="num"><b>3.8</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-008.html">原文</a> <a class="btn" href="review-008.html">对照评审</a></td></tr><tr><td><a href="review-009.html"><b>009</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">倍半萜内酯 · 羟基环己烯</td>
+ <td class="num" data-label="合理性">1.4</td><td class="num" data-label="有效性">1.1</td>
+ <td class="num" data-label="创新">1.3</td><td class="num" data-label="总分"><b>3.8</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-008.html">原文</a>
+  <a class="btn sm" href="review-008.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-009.html"><b>009</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1375,11 +1191,14 @@ Q 78.1 13.2, 78.5 13.7
 Q 79.0 14.3, 79.8 14.3
 ' fill='#FF0000'/>
 </svg>
-</td><td>羟基蒽酮 / tropolone 骨架</td>
-  <td class="num">1.2</td><td class="num">1.0</td><td class="num">1.3</td>
-  <td class="num"><b>3.5</b></td><td><span class="tag ok">无</span></td>
-  <td><a class="btn" href="answer-009.html">原文</a> <a class="btn" href="review-009.html">对照评审</a></td></tr><tr><td><a href="review-010.html"><b>010</b></a></td>
-  <td class="qthumb"><svg version='1.1' baseProfile='full'
+</td>
+ <td data-label="骨架特征">羟基蒽酮 / tropolone 骨架</td>
+ <td class="num" data-label="合理性">1.2</td><td class="num" data-label="有效性">1.0</td>
+ <td class="num" data-label="创新">1.3</td><td class="num" data-label="总分"><b>3.5</b></td>
+ <td data-label="0 分红线"><span class="tag ok">无</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-009.html">原文</a>
+  <a class="btn sm" href="review-009.html">对照评审</a></td></tr><tr><td data-label="题号"><a href="review-010.html"><b>010</b></a></td>
+ <td class="qthumb" data-label="目标结构"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1505,26 +1324,62 @@ Q 6.7 31.3, 7.1 31.8
 Q 7.5 32.3, 8.3 32.3
 ' fill='#FF0000'/>
 </svg>
-</td><td>含氧螺环 · 芳稠合二酮</td>
-  <td class="num">1.1</td><td class="num">0.8</td><td class="num">1.4</td>
-  <td class="num"><b>3.3</b></td><td><span class="tag bad">争议（C7 侧链隐藏步数，从宽不判 0）</span></td>
-  <td><a class="btn" href="answer-010.html">原文</a> <a class="btn" href="review-010.html">对照评审</a></td></tr></tbody></table></div>
- <p class="note" style="margin-top:10px">合计 <b>45.2 / 100</b>。修订记录见
- <a href="index.html#s-rev">评审总览 · ④ 修订记录</a>。</p></section></div>
+</td>
+ <td data-label="骨架特征">含氧螺环 · 芳稠合二酮</td>
+ <td class="num" data-label="合理性">1.1</td><td class="num" data-label="有效性">0.8</td>
+ <td class="num" data-label="创新">1.4</td><td class="num" data-label="总分"><b>3.3</b></td>
+ <td data-label="0 分红线"><span class="tag bad">争议（C7 侧链隐藏步数，从宽不判 0）</span></td>
+ <td data-label="入口"><a class="btn sm" href="answer-010.html">原文</a>
+  <a class="btn sm" href="review-010.html">对照评审</a></td></tr></tbody></table></div>
+ <p class="note" style="margin-top:12px">合计 <b>45.2 / 100</b>。修订记录见
+ <a href="index.html#s-rev">评审总览 · 修订记录</a>。</p></section></main></div>
 <footer>答卷内容由选手提交，页面仅做格式渲染与标识脱敏，未改动任何技术内容。</footer>
+<div id="lb"></div>
 <script>
-const th=document.getElementById('theme');
-if(th)th.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';
-  document.documentElement.dataset.theme=d?'':'dark';th.textContent=d?'切换深色':'切换浅色';};
-const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{
-  if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},
-  {rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
-const lb=document.createElement('div');
-lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;z-index:99;align-items:center;justify-content:center;padding:14px;cursor:zoom-out';
-document.body.appendChild(lb);lb.onclick=()=>lb.style.display='none';
-document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
-  if(im){lb.innerHTML='';const b=im.cloneNode();b.style.cssText='max-width:100%;max-height:94vh;border-radius:8px;background:#fff';lb.appendChild(b);lb.style.display='flex';}});
+(function(){
+ var root=document.documentElement;
+ try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s;}catch(e){}
+ var th=document.getElementById('theme');
+ if(th)th.onclick=function(){
+  var d=root.dataset.theme==='dark';
+  if(d){delete root.dataset.theme;}else{root.dataset.theme='dark';}
+  try{localStorage.setItem('theme',d?'':'dark');}catch(e){}
+ };
+ // 滚动高亮
+ var links=[].slice.call(document.querySelectorAll('.rail nav a[href^="#"],.subnav a[href^="#"]'));
+ if('IntersectionObserver' in window&&links.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(en.isIntersecting)links.forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id);});
+  });},{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('section[id],div[id]').forEach(function(s){io.observe(s);});
+ }
+ // 移动端：答卷原文默认折叠
+ var mq=window.matchMedia('(min-width:981px)');
+ function sync(){document.querySelectorAll('details.c2d').forEach(function(d){
+   if(mq.matches){d.setAttribute('open','');}else{d.removeAttribute('open');}});}
+ sync(); if(mq.addEventListener)mq.addEventListener('change',sync);
+ // 灯箱
+ var lb=document.getElementById('lb');
+ if(lb){lb.onclick=function(){lb.style.display='none';};
+  document.addEventListener('click',function(e){
+   var im=e.target.closest('img.zoom'); if(!im)return;
+   lb.innerHTML=''; var b=im.cloneNode();
+   lb.appendChild(b); lb.style.display='flex';});}
+ // 翻页下拉
+ var sel=document.querySelector('.pager select');
+ if(sel)sel.onchange=function(){location.href=sel.value;};
+ // 逐题筛选
+ var q=document.getElementById('q');
+ if(q)q.oninput=function(){
+  var k=q.value.trim().toLowerCase();
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   c.classList.toggle('hidden',!!k&&c.textContent.toLowerCase().indexOf(k)<0);});};
+ var openAll=function(v){return function(){
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   if(v)c.setAttribute('open','');else c.removeAttribute('open');});};};
+ var b1=document.getElementById('exp'),b2=document.getElementById('col');
+ if(b1)b1.onclick=openAll(true); if(b2)b2.onclick=openAll(false);
+})();
 </script>
 </body></html>

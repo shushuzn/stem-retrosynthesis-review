@@ -1,237 +1,35 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>第 004 题 · 逐题对照评审</title>
-<style>
-
-:root{
-  --bg:#f5f6f8; --panel:#fff; --ink:#12161f; --sub:#4a5568; --line:#d9dee7;
-  --brand:#1463ff; --ok:#0a7d43; --warn:#8a5a00; --bad:#c62828;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
-  --radius:14px;
-}
-[data-theme="dark"]{
-  --bg:#0e1117; --panel:#161b25; --ink:#e8ecf3; --sub:#9aa6ba; --line:#262d3b;
-  --brand:#6ea8ff; --ok:#38c172; --warn:#e0a845; --bad:#ff6b6b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
-a{color:var(--brand);text-decoration:none}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;
-  background:rgba(127,127,127,.15);padding:.1em .35em;border-radius:4px;word-break:break-all}
-h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
-h2{font-size:20px;margin-top:8px}
-h3{font-size:16px}
-
-/* header */
-header{background:linear-gradient(180deg,rgba(20,99,255,.10),transparent);
-  border-bottom:1px solid var(--line);margin-bottom:22px}
-.hd{max-width:1080px;margin:0 auto;padding:26px 16px 16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.hd .t{flex:1 1 420px}
-.hd h1{font-size:24px;letter-spacing:-.2px}
-.hd .meta{color:var(--sub);font-size:13px;margin-top:6px}
-.badge{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:12px;color:var(--sub);box-shadow:var(--shadow)}
-.badge b{color:var(--ink);font-size:14px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:20px}
-nav .in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;font-size:13px;color:var(--sub);padding:6px 10px;border-radius:8px}
-nav a.on{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
-
-section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
-.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sec-h .n{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.08em}
-.note{color:var(--sub);font-size:13px}
-.grid{display:grid;gap:12px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
-
-/* KPI */
-.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:
-  linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,transparent),transparent)}
-.kpi .v{font-size:30px;font-weight:750;letter-spacing:-.5px}
-.kpi .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
-.kpi .d{font-size:13px;color:var(--sub);margin-top:4px}
-.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--brand)}
-
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;font-size:12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr:hover td{background:color-mix(in srgb,var(--brand) 4%,transparent)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.scorebar{position:relative;height:16px;border-radius:4px;background:var(--line);min-width:90px;overflow:hidden}
-.scorebar>span{position:absolute;inset:0 auto 0 0;border-radius:4px}
-.sA{background:linear-gradient(90deg,#1463ff,#5b8def)} .sB{background:linear-gradient(90deg,#0a7d43,#4bab6a)}
-.sC{background:linear-gradient(90deg,#8a5a00,#c9a24b)} .sD{background:linear-gradient(90deg,#c62828,#ef7676)}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
-.tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
-.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent)}
-.tag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,transparent)}
-
-/* cards */
-.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel)}
-.card-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer}
-.card-h .q{font-size:18px;font-weight:750}
-.card-h .tot{margin-left:auto;font-size:22px;font-weight:750}
-.card-h .tot small{font-size:12px;color:var(--sub);font-weight:600}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chev{transition:.2s;color:var(--sub)} .card.open .chev{transform:rotate(90deg)}
-.cbody{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.card.open .cbody{display:block}
-.blk{margin:8px 0}
-.blk .lab{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
-ul{margin:6px 0;padding-left:20px} li{margin:4px 0}
-.fatal{border-left:3px solid var(--bad);padding:8px 10px;background:color-mix(in srgb,var(--bad) 6%,transparent);border-radius:0 8px 8px 0}
-.ref{border-left:3px solid var(--brand);padding:8px 10px;background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-
-/* callouts */
-.call{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.call.bad{border-left-color:var(--bad)} .call.ok{border-left-color:var(--ok)}
-.call .h{font-weight:700;margin-bottom:4px}
-
-/* prose (rendered md) */
-.prose{font-size:14.5px} .prose h2{font-size:17px;margin-top:18px} .prose h3{font-size:15.5px;margin-top:16px}
-.prose h4{font-size:14px;margin-top:12px;color:var(--sub)}
-.prose table{font-size:13px} .prose code{font-size:12.5px}
-.prose ul,.prose ol{padding-left:22px}
-.prose blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-.prose pre{background:rgba(127,127,127,.12);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
-
-/* details */
-details{border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;background:var(--panel);overflow:hidden}
-details>summary{cursor:pointer;padding:12px 14px;font-weight:650;list-style:none;display:flex;gap:8px;align-items:center}
-details>summary::-webkit-details-marker{display:none}
-details>summary:before{content:"\25B8";color:var(--sub);transition:.2s}
-details[open]>summary:before{transform:rotate(90deg)}
-details .din{padding:0 14px 14px;border-top:1px solid var(--line)}
-
-/* toolbar */
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
-.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--brand);color:var(--brand)}
-.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.hidden{display:none!important}
-footer{color:var(--sub);font-size:12.5px;text-align:center;padding:18px}
-@media print{
-  nav,.tools,#theme{display:none!important}
-  body{background:#fff} section,details{break-inside:avoid;box-shadow:none}
-  .card .cbody{display:block!important} details{open:true}
-}
-
-/* sub pages */
-.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
-.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.qid{font-size:20px;font-weight:780;letter-spacing:-.4px}
-.qn{color:var(--sub);font-size:13.5px}
-.qgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:start}
-@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
-.qsvg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
-.qinfo{font-size:13.5px}
-.kv{margin:5px 0;color:var(--sub)} .kv b{color:var(--ink);font-weight:650;margin-right:5px}
-.kv code{display:inline-block;max-width:100%}
-.qthumb svg{background:#fff;border-radius:6px}
-.tot-h{margin-left:auto;font-size:26px;font-weight:780} .tot-h small{font-size:12px;color:var(--sub);font-weight:600}
-.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.figs figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
-.figs img{width:100%;display:block;border-radius:6px;cursor:zoom-in;background:#fff}
-.figs figcaption{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
-details.toc{margin-bottom:14px} details.toc .tocin{padding:8px 14px 14px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
-details.toc a{font-size:13.5px;padding:4px 6px;border-radius:6px;color:var(--sub)}
-details.toc a:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--brand)}
-details.toc a.t3{padding-left:22px;font-size:12.8px;opacity:.9}
-.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
-.prose h3{color:var(--brand)}
-.prose img{max-width:100%}
-
-
-/* ===== 三栏对照（本次重做新增） ===== */
-.tri{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.tri>div{padding:12px;min-width:0}
-.tri .c1{background:color-mix(in srgb,var(--brand) 5%,var(--panel));border-right:1px solid var(--line)}
-.tri .c2{border-right:1px solid var(--line)}
-.tri .c3{background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-.tri .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.tri .sn{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--brand);
-  border-radius:6px;padding:2px 7px}
-.tri .tt{font-size:13.5px;font-weight:700;line-height:1.35}
-.tri .col{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:6px;display:block}
-.tri .c2 .prose{font-size:13px}
-.tri .c2 .prose table{font-size:12px}
-.tri .c2 .prose code{font-size:11.5px}
-.tri .c2 .prose p{margin:.45em 0}
-.tri .c2 .prose h2,.tri .c2 .prose h3,.tri .c2 .prose h4{font-size:13px;margin:8px 0 4px}
-.tri .mol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:8px}
-.tri .smi{font-size:11px;word-break:break-all;color:var(--sub);line-height:1.45}
-.tri .fml{font-size:12px;font-weight:700;margin:6px 0 2px}
-.tri .map{font-size:12px;color:var(--sub);line-height:1.5;margin-top:6px}
-.verdict{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
-.verdict.ok{background:color-mix(in srgb,var(--ok) 8%,transparent);border-left:3px solid var(--ok)}
-.verdict.warn{background:color-mix(in srgb,var(--warn) 9%,transparent);border-left:3px solid var(--warn)}
-.verdict.bad{background:color-mix(in srgb,var(--bad) 8%,transparent);border-left:3px solid var(--bad)}
-.verdict .lvl{font-weight:800;font-size:12px;letter-spacing:.05em;display:block;margin-bottom:4px}
-.verdict.ok .lvl{color:var(--ok)} .verdict.warn .lvl{color:var(--warn)} .verdict.bad .lvl{color:var(--bad)}
-.verdict p{margin:.4em 0}
-.trihead{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;margin:18px 0 6px;padding:0 12px}
-.trihead>div{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
-@media(max-width:980px){
-  .tri,.trihead{grid-template-columns:1fr}
-  .tri .c1,.tri .c2{border-right:none;border-bottom:1px solid var(--line)}
-  .trihead{display:none}
-  .tri .col{display:block}
-}
-@media(min-width:981px){.tri .col{display:none}}
-.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
-.stepnav a{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--sub)}
-.stepnav a.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
-.stepnav a.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
-.stepnav a.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));color:var(--bad)}
-/* 分项扣分表 */
-.ded{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-.ded th{font-size:11.5px}
-.ded td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad);white-space:nowrap}
-.ded tr.sub td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.ded .ck{color:var(--sub);font-size:12px}
-.ded-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px}
-.ded-sum b{color:var(--ink)}
-.rev{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.rev .q{font-weight:800;font-size:14px;margin-bottom:6px;color:var(--brand)}
-.rev .o{font-size:13.5px;line-height:1.65}
-.rev .o del{color:var(--sub)}
-.rev .o ins{text-decoration:none;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:3px;padding:0 2px}
-
-</style>
+<meta name="description" content="7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）；本题 6.2/10。题面结构、答卷原文与逐步评审意见三栏对照。">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header><div class="hd">
-  <div class="t"><h1>第 004 题 · 逐题对照评审</h1><div class="meta">7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）　·　6.2/10</div></div>
-  <div class="badge"><b>45.2</b> 总分 / 100 <button class="btn" id="theme">切换深色</button></div>
-</div></header>
-<nav><div class="in"><a href="index.html" class="on">① 评审总览</a><a href="questions.html" class="">② 赛题原题</a><a href="answers.html" class="">③ 答卷原文</a><a href="index.html#s-rev" class="">④ 修订记录</a></div></nav>
-<div class="wrap"><section><div class="sec-h"><h2>第 004 题 · 逐题对照评审</h2>
- <span class="tot-h">6.2<small>/10</small></span>
- <a class="btn" style="margin-left:auto" href="answer-004.html">答卷全文 →</a></div>
- <p class="note">7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）　|　合理性 2.2/3.5　有效性 2.1/3.5　创新 1.9/3.0　|　0 分红线：无（rac- 相对构型符合题面）</p>
- <p><b>7 步：呋喃 Vilsmeier → 还原胺化 → 酯氨解 → 呋喃/马来酸酐 [4+2] → 常压 Pd/C 加氢 → 仲胺开酸酐内酰胺化 → Barton 脱羧；前段 1–3 干净规范。</b></p>
- <div class="fatal"><b>最致命风险　</b><p>步骤 4 的 S3 含游离仲胺，与马来酸酐在 25–60 ℃ 下优先发生氨解开环（生成马来酰胺酸）而非 [4+2]；答卷只讨论 endo/exo 与 retro-DA，未保护、未成盐、未加路易斯酸抑制。"DA → 加氢 → 胺解开环内酰胺化"的顺序在化学上不成立。补 1 步保护/脱保护后为 8 步，仍在红线内，可修。</p></div>
- <div class="stepnav"><a class="ok" href="#s1">步骤 1</a><a class="ok" href="#s2">步骤 2</a><a class="ok" href="#s3">步骤 3</a><a class="bad" href="#s4">步骤 4</a><a class="ok" href="#s5">步骤 5</a><a class="warn" href="#s6">步骤 6</a><a class="warn" href="#s7">步骤 7</a></div></section><section id="ev"><div class="sec-h"><h2>独立复算证据（可逐条核对）</h2></div><div class="ref" style="margin-bottom:8px"><p>结构级复核：步骤 4 的 S3 = <code>O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</code>，其中的 <code>NCc2ccco2</code> 是<strong>游离仲胺</strong>（N 上有 H）；马来酸酐 1.0–1.2 eq、无水乙醚、25–60 ℃、12–48 h。</p></div><div class="ref" style="margin-bottom:8px"><p>文献核实：<code>10.1002/chem.201406286</code> 的底物是 <strong>3-alkoxyfurans + N-substituted maleimides</strong> → endo-cantharimides，DFT 证实 <strong>3-烷氧基的活化效应</strong>；答卷底物无 3-烷氧基，且亲二烯体是马来酸酐而非 maleimide，属底物类别外推。</p></div><div class="ref" style="margin-bottom:8px"><p>步骤 6/7 原子账闭合：步骤 6 产物 <code>O=C(O)C1[C@H]2C(=O)N(...)C[C@]23CC[C@H]1O3</code>（C21H30N2O5，与前体同式，内酰胺环已闭合，Δ=0）；步骤 7 脱 CO₂ → C20H30N2O3 = 题面。</p></div><p class="note" style="margin-top:8px"><b>文献核实　</b>DOI 共 7 个，全部可解析；异常 1 个（Foster 2015 `10.1002/chem.201406286` 底物范围外推）。</p></section><section id="target"><div class="sec-h"><h2>题面目标结构</h2>
- <span class="note" style="margin-left:auto">结构图由评审方用 RDKit 独立绘制，非答卷附图</span></div>
+<div class="topbar"><div class="in">
+ <a class="brand" href="index.html"><span class="dot"></span>
+  <span class="nm">STEM 逆合成评审<small>10 份答卷 · 评委视角</small></span></a>
+ <span class="spacer"></span>
+ <a class="pill" href="index.html#s-table"><b>45.2</b> / 100</a>
+ <button class="iconbtn" id="theme" aria-label="切换深浅色" title="切换深浅色">◐</button>
+</div></div>
+<div class="subnav"><div class="in"><a href="index.html" class="on">评审总览</a><a href="questions.html" class="">赛题原题</a><a href="answers.html" class="">答卷目录</a><a href="index.html#s-rev" class="">修订记录</a></div></div>
+<div class="layout"><aside class="rail"><div><h4>本页</h4><nav><a href="#top">本题概览</a><a href="#ev">复算证据</a><a href="#target">题面目标</a><a href="#tri">三栏对照</a><a href="#ded">分项扣分</a><a href="#pager">翻页</a></nav></div><div><h4>逐题（对照评审）</h4><div class="qlist"><a href="review-001.html"><span>001</span><b>7.2</b></a><a href="review-002.html"><span>002</span><b>5.2</b></a><a href="review-003.html"><span>003</span><b>5.9</b></a><a href="review-004.html" class="cur"><span>004</span><b>6.2</b></a><a href="review-005.html"><span>005</span><b>3.5</b></a><a href="review-006.html"><span>006</span><b>3.0</b></a><a href="review-007.html"><span>007</span><b>3.6</b></a><a href="review-008.html"><span>008</span><b>3.8</b></a><a href="review-009.html"><span>009</span><b>3.5</b></a><a href="review-010.html"><span>010</span><b>3.3</b></a></div></div></aside><main><section class="card sec" id="top">
+ <div class="sec-h"><span class="idx">第 004 题</span><h2>逐题对照评审</h2>
+  <span class="tail"><a class="btn" href="answer-004.html">答卷全文 →</a></span></div>
+ <div class="hero" style="padding:0">
+  <div class="gauge"><svg viewBox="0 0 190 190" aria-hidden="true"><circle class="track" cx="95" cy="95" r="82"/><circle class="prog" cx="95" cy="95" r="82" stroke-dasharray="515.2" stroke-dashoffset="195.8"/></svg><div class="ctr"><div class="big">6.2<small>/10</small></div><div class="cap">本题得分</div></div></div>
+  <div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+    <span class="tag">7-氧杂双环[2.2.1]庚烷稠合 γ-内酰胺（rac-）</span>
+    <span class="tag bad">0 分红线：无（rac- 相对构型符合题面）</span></div>
+   <div class="meters"><div class="meter"><div class="top"><span>合理性</span><b>2.2 / 3.5</b></div><div class="track"><i style="width:63%"></i></div></div><div class="meter m2"><div class="top"><span>有效性</span><b>2.1 / 3.5</b></div><div class="track"><i style="width:60%"></i></div></div><div class="meter m3"><div class="top"><span>创新性</span><b>1.9 / 3.0</b></div><div class="track"><i style="width:63%"></i></div></div></div>
+  </div>
+ </div>
+ <p class="lead" style="margin-top:16px"><b>7 步：呋喃 Vilsmeier → 还原胺化 → 酯氨解 → 呋喃/马来酸酐 [4+2] → 常压 Pd/C 加氢 → 仲胺开酸酐内酰胺化 → Barton 脱羧；前段 1–3 干净规范。</b></p>
+ <div class="callout" style="margin-top:12px"><span class="lab">最致命风险</span><p>步骤 4 的 S3 含游离仲胺，与马来酸酐在 25–60 ℃ 下优先发生氨解开环（生成马来酰胺酸）而非 [4+2]；答卷只讨论 endo/exo 与 retro-DA，未保护、未成盐、未加路易斯酸抑制。"DA → 加氢 → 胺解开环内酰胺化"的顺序在化学上不成立。补 1 步保护/脱保护后为 8 步，仍在红线内，可修。</p></div>
+</section><div class="stepbar"><a class="ok" href="#s1">步骤 1</a><a class="ok" href="#s2">步骤 2</a><a class="ok" href="#s3">步骤 3</a><a class="bad" href="#s4">步骤 4</a><a class="ok" href="#s5">步骤 5</a><a class="warn" href="#s6">步骤 6</a><a class="warn" href="#s7">步骤 7</a></div><section class="card sec" id="ev"><div class="sec-h"><span class="idx">EVIDENCE</span><h2>独立复算证据（可逐条核对）</h2></div><div class="callout brand" style="margin-bottom:8px"><p>结构级复核：步骤 4 的 S3 = <code>O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</code>，其中的 <code>NCc2ccco2</code> 是<strong>游离仲胺</strong>（N 上有 H）；马来酸酐 1.0–1.2 eq、无水乙醚、25–60 ℃、12–48 h。</p></div><div class="callout brand" style="margin-bottom:8px"><p>文献核实：<code>10.1002/chem.201406286</code> 的底物是 <strong>3-alkoxyfurans + N-substituted maleimides</strong> → endo-cantharimides，DFT 证实 <strong>3-烷氧基的活化效应</strong>；答卷底物无 3-烷氧基，且亲二烯体是马来酸酐而非 maleimide，属底物类别外推。</p></div><div class="callout brand" style="margin-bottom:8px"><p>步骤 6/7 原子账闭合：步骤 6 产物 <code>O=C(O)C1[C@H]2C(=O)N(...)C[C@]23CC[C@H]1O3</code>（C21H30N2O5，与前体同式，内酰胺环已闭合，Δ=0）；步骤 7 脱 CO₂ → C20H30N2O3 = 题面。</p></div><p class="note" style="margin-top:10px"><b>文献核实　</b>DOI 共 7 个，全部可解析；异常 1 个（Foster 2015 `10.1002/chem.201406286` 底物范围外推）。</p></section><section class="card sec" id="target"><div class="sec-h"><span class="idx">TARGET</span>
+ <h2>题面目标结构</h2><span class="tail"><span class="note">结构图由评审方用 RDKit 独立绘制，非答卷附图</span></span></div>
  <div class="qgrid"><div class="qsvg"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
@@ -403,16 +201,16 @@ Q 261.7 145.8, 263.3 145.8
 </svg>
 </div>
   <div class="qinfo">
-   <div class="kv"><b>分子式</b> C20H30N2O3　<b>分子量</b> 346.23</div>
-   <div class="kv"><b>InChIKey</b> <code>ZSRHGDWJLRZZLK-GQIGUUNPSA-N</code></div>
-   <div class="kv"><b>构型要求</b> 仅需相对构型（rac-）　<b>线性步数</b> 7 / 上限 8</div>
+   <div class="kv"><b>分子式</b>C20H30N2O3　<b>分子量</b>346.23</div>
+   <div class="kv"><b>InChIKey</b><code>ZSRHGDWJLRZZLK-GQIGUUNPSA-N</code></div>
+   <div class="kv"><b>构型要求</b>仅需相对构型（rac-）　<b>线性步数</b>7 / 上限 8</div>
    <div class="kv"><b>SMILES</b><code>O=C1[C@@H]2C[C@H]3CC[C@]2(CN1C1(C(=O)NC2CCCCC2)CCCC1)O3</code></div>
   </div></div>
- <h3 style="margin-top:14px;font-size:14px">答卷「二、整体合成路线」原文</h3>
+ <h3 style="margin:18px 0 8px;font-size:14px">答卷「二、整体合成路线」原文</h3>
  <div class="prose"><blockquote>
 <p>第一步以呋喃 #16410 <strong>20 mmol（全路线基准，1.00 eq，1.36 g）</strong> 投料。各步以本步主底物为 1.00 当量。库外试剂逐处标注，均待 CRO 在 &lt;700 RMB/g(mL) 门槛内核价。温度/时间为基于公开同类反应的建议起始条件，须小试优化。</p>
 </blockquote>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>步号</th>
@@ -473,7 +271,7 @@ Q 261.7 145.8, 263.3 145.8
 <td>Barton 还原脱羧去 pendant COOH 得题面 S7（C20H30N2O3，MW 346.47），(2R,4R,7S) 相对构型保持</td>
 </tr>
 </tbody>
-</table></div></section><section id="tri"><div class="sec-h"><h2>题面结构 ↔ 答卷原文 ↔ 逐步评审意见</h2></div><p class="note">左栏为该步产物结构与式量（评审方 RDKit 独立绘制）；中栏为答卷该步的完整原文（投料表 + 操作）；右栏为评审意见。左栏顶部已给出题面目标结构。</p><div class="trihead"><div>① 该步产物结构</div><div>② 答卷原文（步骤全文）</div><div>③ 评审意见</div></div><div class="tri" id="s1"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 1</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div></div></section><section class="card sec" id="tri"><div class="sec-h"><span class="idx">SIDE BY SIDE</span><h2>题面结构 ↔ 答卷原文 ↔ 逐步评审意见</h2></div><p class="note">左栏为该步产物结构与式量（评审方 RDKit 独立绘制）；中栏为答卷该步的完整原文（投料表 + 操作）；右栏为评审意见。手机端中栏原文默认折叠，点标题即可展开。</p><div class="trihead"><div>① 该步产物结构</div><div>② 答卷原文（步骤全文）</div><div>③ 评审意见</div></div><div class="tri" id="s1"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 1</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -543,8 +341,8 @@ Q 154.4 44.2, 156.1 46.2
 Q 157.7 48.2, 160.7 48.2
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C5H4O2</div><div class="smi">O=Cc1ccco1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">Vilsmeier-Haack 甲酰化（呋喃 #16410 → 糠醛 S1）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C5H4O2</div><div class="smi">O=Cc1ccco1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 1（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">Vilsmeier-Haack 甲酰化（呋喃 #16410 → 糠醛 S1）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -581,8 +379,8 @@ Q 157.7 48.2, 160.7 48.2
 <td>加料 1 h＋反应 2–4 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　N2 下 DMF 溶于 DCE，0 ℃ 缓慢滴加 POCl3 预成 Vilsmeier 试剂，再滴加呋喃，保温后升至室温搅拌至呋喃耗尽（TLC/GC）。冷却后缓慢倒入冰水中分批淬灭（剧烈放热，务必低温慢加），NaOAc 中和，乙酸乙酯萃取、水洗、NaHCO3 与盐水洗、干燥、柱层析得糠醛 S1（C5H4O2，MW 96.08），避光冷藏、现制现用。[事实：呋喃 Vilsmeier 甲酰化区域选择性专一生成 2-糠醛（RSC Adv. 2023 综述，DOI 10.1039/D3RA04309F）；本底物收率待验] 风险为 POCl3 腐蚀与水解放热、糠醛易树脂化。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>呋喃 #16410 的 Vilsmeier–Haack 甲酰化（DMF 1.2 eq / POCl₃ 1.1 eq，冰水水解，0→25 ℃）。经典反应，条件完整，产物糠醛 S1 稳定易纯化。</p></div></div></div><div class="tri" id="s2"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 2</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　N2 下 DMF 溶于 DCE，0 ℃ 缓慢滴加 POCl3 预成 Vilsmeier 试剂，再滴加呋喃，保温后升至室温搅拌至呋喃耗尽（TLC/GC）。冷却后缓慢倒入冰水中分批淬灭（剧烈放热，务必低温慢加），NaOAc 中和，乙酸乙酯萃取、水洗、NaHCO3 与盐水洗、干燥、柱层析得糠醛 S1（C5H4O2，MW 96.08），避光冷藏、现制现用。[事实：呋喃 Vilsmeier 甲酰化区域选择性专一生成 2-糠醛（RSC Adv. 2023 综述，DOI 10.1039/D3RA04309F）；本底物收率待验] 风险为 POCl3 腐蚀与水解放热、糠醛易树脂化。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>呋喃 #16410 的 Vilsmeier–Haack 甲酰化（DMF 1.2 eq / POCl₃ 1.1 eq，冰水水解，0→25 ℃）。经典反应，条件完整，产物糠醛 S1 稳定易纯化。</p></div></div></div><div class="tri" id="s2"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 2</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -720,8 +518,8 @@ Q 69.6 104.2, 70.5 105.3
 Q 71.4 106.4, 73.1 106.4
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C12H17NO3</div><div class="smi">COC(=O)C1(NCc2ccco2)CCCC1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">还原胺化（糠醛 S1 ＋ cycloleucine 甲酯 HCl #21083 → S2）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C12H17NO3</div><div class="smi">COC(=O)C1(NCc2ccco2)CCCC1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 2（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">还原胺化（糠醛 S1 ＋ cycloleucine 甲酯 HCl #21083 → S2）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -758,8 +556,8 @@ Q 71.4 106.4, 73.1 106.4
 <td>6–12 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　#21083 与 Et3N 在 DCE 中搅拌游离出氨基，加入 S1 缩合成亚胺，冰浴下分批加 NaBH(OAc)3，自然升至室温还原为仲胺。饱和 NaHCO3 淬灭，乙酸乙酯萃取、水洗、干燥、柱层析得 S2（C12H17NO3，MW 223.27）。[事实：醛与 α-氨基酯的 NaBH(OAc)3 还原胺化温和且兼容呋喃（Abdel-Magid, JOC 1996, DOI 10.1021/jo960057x）；本底物收率待验] 环戊烷季碳两环路径等价，不产生手性中心；风险为双烷基化，以 1:1 当量与慢加醛控制。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>糠醛 S1 + 1-氨基环戊烷-1-羧酸甲酯盐酸盐 #21083 的还原胺化（NaBH(OAc)₃ 1.2–1.5 eq、Et₃N 1.1 eq、DCE/THF、0→25 ℃）。条件规范；风险为亚胺中间体与残留醛的过还原，答卷未展开。</p></div></div></div><div class="tri" id="s3"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 3</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　#21083 与 Et3N 在 DCE 中搅拌游离出氨基，加入 S1 缩合成亚胺，冰浴下分批加 NaBH(OAc)3，自然升至室温还原为仲胺。饱和 NaHCO3 淬灭，乙酸乙酯萃取、水洗、干燥、柱层析得 S2（C12H17NO3，MW 223.27）。[事实：醛与 α-氨基酯的 NaBH(OAc)3 还原胺化温和且兼容呋喃（Abdel-Magid, JOC 1996, DOI 10.1021/jo960057x）；本底物收率待验] 环戊烷季碳两环路径等价，不产生手性中心；风险为双烷基化，以 1:1 当量与慢加醛控制。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>糠醛 S1 + 1-氨基环戊烷-1-羧酸甲酯盐酸盐 #21083 的还原胺化（NaBH(OAc)₃ 1.2–1.5 eq、Et₃N 1.1 eq、DCE/THF、0→25 ℃）。条件规范；风险为亚胺中间体与残留醛的过还原，答卷未展开。</p></div></div></div><div class="tri" id="s3"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 3</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -919,8 +717,8 @@ Q 175.4 35.7, 176.0 36.6
 Q 176.8 37.5, 178.1 37.5
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C17H26N2O2</div><div class="smi">O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">酯氨解酰胺化（S2 ＋ 环己胺 #16075 → 二烯-酰胺 S3）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C17H26N2O2</div><div class="smi">O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 3（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">酯氨解酰胺化（S2 ＋ 环己胺 #16075 → 二烯-酰胺 S3）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -949,8 +747,8 @@ Q 176.8 37.5, 178.1 37.5
 <td>6–16 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　S2 与过量环己胺在甲醇/甲苯加热，氨基进攻甲酯并蒸除副产甲醇推动氨解，专一生成 N-环己基甲酰胺。冷却、水洗、萃取、干燥、柱层析得 S3（C17H26N2O2，MW 290.40），即 DA 二烯组分。[事实：甲酯与伯胺热氨解为常规转化，蒸除醇可推动平衡；本底物收率待验] 风险为分子内仲胺（未来内酰胺 N）竞争酰化，以环己胺过量与当量控制抑制。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>甲酯与环己胺 #16075 的氨解（2–3 eq 兼亲核试剂，60–100 ℃），并给出方案 B（LiOH 皂化 + EDCI/HOBt）。方案 A 在有游离仲胺的底物上可能发生分子内竞争，答卷未提。</p></div></div></div><div class="tri" id="s4"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 4</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　S2 与过量环己胺在甲醇/甲苯加热，氨基进攻甲酯并蒸除副产甲醇推动氨解，专一生成 N-环己基甲酰胺。冷却、水洗、萃取、干燥、柱层析得 S3（C17H26N2O2，MW 290.40），即 DA 二烯组分。[事实：甲酯与伯胺热氨解为常规转化，蒸除醇可推动平衡；本底物收率待验] 风险为分子内仲胺（未来内酰胺 N）竞争酰化，以环己胺过量与当量控制抑制。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>甲酯与环己胺 #16075 的氨解（2–3 eq 兼亲核试剂，60–100 ℃），并给出方案 B（LiOH 皂化 + EDCI/HOBt）。方案 A 在有游离仲胺的底物上可能发生分子内竞争，答卷未提。</p></div></div></div><div class="tri" id="s4"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 4</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1179,8 +977,8 @@ Q 173.8 59.0, 174.5 59.8
 Q 175.2 60.6, 176.5 60.6
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C21H28N2O5</div><div class="smi">O=C1OC(=O)C2C1C1C=CC2(CNC2(C(=O)NC3CCCCC3)CCCC2)O1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">endo-Diels-Alder 环加成（S3 ＋ 马来酸酐 #13387 → 氧杂降冰片烯酸酐 S4，建相对构型；核心待验步）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C21H28N2O5</div><div class="smi">O=C1OC(=O)C2C1C1C=CC2(CNC2(C(=O)NC3CCCCC3)CCCC2)O1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 4（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">endo-Diels-Alder 环加成（S3 ＋ 马来酸酐 #13387 → 氧杂降冰片烯酸酐 S4，建相对构型；核心待验步）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1209,8 +1007,8 @@ Q 175.2 60.6, 176.5 60.6
 <td>12–48 h（NMR/LC 监控平衡）</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　无水条件下 S3 与马来酸酐密闭反应，2-取代呋喃作 4π 二烯、马来酸酐作亲二烯体发生协同 [4+2]，呋喃氧成 7-氧杂桥、马来酸酐两碳成相邻桥碳并保留五元酸酐，呋喃 α-取代基（CH2-N）落桥头；endo 过渡态一次性固定 (2,4,7) 相对关系，产物为外消旋体。浓缩、柱层析得 S4（C21H28N2O5，MW 388.46）。[事实：呋喃-马来酸酐 DA 为经典反应，2-取代呋喃 endo 选择见 DOI 10.1002/chem.201406286；待验：本大位阻二烯 endo/exo 比例、转化率与 retro-DA，RWMol/守恒仅证连接自洽] 风险为 DA 可逆与 exo 副产，以低温、高浓度和无水 THF 条件应对。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict bad"><span class="lvl">不成立</span><p><strong>全卷最明确的顺序性化学错误。</strong> S3 = <code>O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</code> 含<strong>游离仲胺</strong>（<code>NCc2ccco2</code> 的 N 带 H），与马来酸酐 1.0–1.2 eq 在无水乙醚、25–60 ℃、12–48 h 下会<strong>优先氨解开环生成马来酰胺酸</strong>而非发生 [4+2]。答卷只讨论 endo/exo 与 retro-DA，未保护、未成盐、未加路易斯酸抑制。另：先例文献的活化依赖 3-烷氧基呋喃且亲二烯体为 maleimide，答卷底物两者都不满足。补 1 步 N-Boc/成盐保护后为 8 步，仍在红线内，可修。</p></div></div></div><div class="tri" id="s5"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 5</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　无水条件下 S3 与马来酸酐密闭反应，2-取代呋喃作 4π 二烯、马来酸酐作亲二烯体发生协同 [4+2]，呋喃氧成 7-氧杂桥、马来酸酐两碳成相邻桥碳并保留五元酸酐，呋喃 α-取代基（CH2-N）落桥头；endo 过渡态一次性固定 (2,4,7) 相对关系，产物为外消旋体。浓缩、柱层析得 S4（C21H28N2O5，MW 388.46）。[事实：呋喃-马来酸酐 DA 为经典反应，2-取代呋喃 endo 选择见 DOI 10.1002/chem.201406286；待验：本大位阻二烯 endo/exo 比例、转化率与 retro-DA，RWMol/守恒仅证连接自洽] 风险为 DA 可逆与 exo 副产，以低温、高浓度和无水 THF 条件应对。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict bad"><span class="lvl">不成立</span><p><strong>全卷最明确的顺序性化学错误。</strong> S3 = <code>O=C(NC1CCCCC1)C1(NCc2ccco2)CCCC1</code> 含<strong>游离仲胺</strong>（<code>NCc2ccco2</code> 的 N 带 H），与马来酸酐 1.0–1.2 eq 在无水乙醚、25–60 ℃、12–48 h 下会<strong>优先氨解开环生成马来酰胺酸</strong>而非发生 [4+2]。答卷只讨论 endo/exo 与 retro-DA，未保护、未成盐、未加路易斯酸抑制。另：先例文献的活化依赖 3-烷氧基呋喃且亲二烯体为 maleimide，答卷底物两者都不满足。补 1 步 N-Boc/成盐保护后为 8 步，仍在红线内，可修。</p></div></div></div><div class="tri" id="s5"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 5</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1438,8 +1236,8 @@ Q 173.8 59.0, 174.5 59.8
 Q 175.2 60.6, 176.5 60.6
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C21H30N2O5</div><div class="smi">O=C1OC(=O)C2C1C1CCC2(CNC2(C(=O)NC3CCCCC3)CCCC2)O1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">批次催化加氢（S4 → 氧杂降冰片烷酸酐 S5）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C21H30N2O5</div><div class="smi">O=C1OC(=O)C2C1C1CCC2(CNC2(C(=O)NC3CCCCC3)CCCC2)O1</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 5（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">批次催化加氢（S4 → 氧杂降冰片烷酸酐 S5）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1472,8 +1270,8 @@ Q 175.2 60.6, 176.5 60.6
 <td>2–8 h（监控吸氢至理论 1 eq）</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　S4 溶于 EtOAc，加 Pd-C 后套氢气球，室温常压搅拌至吸收约 1 eq H2，DA 环内残余双键顺式加氢饱和，氧桥在温和条件下保留。硅藻土过滤（Pd-C 防干易燃）、浓缩、柱层析得 S5（C21H30N2O5，MW 390.48）。[事实：氧杂降冰片烯 DA 加合物 Pd-C 常压加氢为标准操作（PMC6149738 同构）；本底物收率待验] 风险为过度加氢氢解氧桥/酰胺，须低压室温并控制吸氢量。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>10% Pd/C、H₂ 氢气球、乙酸乙酯/THF、20–30 ℃ 的常压批次加氢，符合"非连续流、非高压"约束。风险：酸酐在 Pd/C 下的氢解与 endo-氧桥的还原开环未讨论。</p></div></div></div><div class="tri" id="s6"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 6</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　S4 溶于 EtOAc，加 Pd-C 后套氢气球，室温常压搅拌至吸收约 1 eq H2，DA 环内残余双键顺式加氢饱和，氧桥在温和条件下保留。硅藻土过滤（Pd-C 防干易燃）、浓缩、柱层析得 S5（C21H30N2O5，MW 390.48）。[事实：氧杂降冰片烯 DA 加合物 Pd-C 常压加氢为标准操作（PMC6149738 同构）；本底物收率待验] 风险为过度加氢氢解氧桥/酰胺，须低压室温并控制吸氢量。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>10% Pd/C、H₂ 氢气球、乙酸乙酯/THF、20–30 ℃ 的常压批次加氢，符合"非连续流、非高压"约束。风险：酸酐在 Pd/C 下的氢解与 endo-氧桥的还原开环未讨论。</p></div></div></div><div class="tri" id="s6"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 6</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1701,8 +1499,8 @@ Q 81.8 66.0, 82.4 66.8
 Q 83.0 67.5, 84.2 67.5
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C21H30N2O5</div><div class="smi">O=C(O)C1[C@H]2C(=O)N(C3(C(=O)NC4CCCCC4)CCCC3)C[C@]23CC[C@H]1O3</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">分子内内酰胺化（S5 仲胺开酸酐 → 稠合 γ-内酰胺 + pendant 羧酸 S6）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C21H30N2O5</div><div class="smi">O=C(O)C1[C@H]2C(=O)N(C3(C(=O)NC4CCCCC4)CCCC3)C[C@]23CC[C@H]1O3</div><div class="map">目标分子式 C20H30N2O3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 6（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">分子内内酰胺化（S5 仲胺开酸酐 → 稠合 γ-内酰胺 + pendant 羧酸 S6）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1731,8 +1529,8 @@ Q 83.0 67.5, 84.2 67.5
 <td>4–10 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　加热下桥头 CH2 所连仲胺分子内进攻酸酐近端羰基，开环并环合为五元 γ-内酰胺（N 被酰化成为内酰胺叔胺），酸酐另一羰基成为相邻桥碳上的 pendant 羧酸；桥环几何锁定区域选择。酸化、萃取、柱层析得 S6（C21H30N2O5，MW 390.48，即题面 + CO2）。[事实：氧杂降冰片烯酸酐氨解/内酰胺化已知，酰胺酸温和环合制内酰胺见 DOI 10.1021/jo500050n；待验：本桥环底物哪一酸酐羰基成酰胺及 pendant COOH 定位，须 2D-NMR 确认] 风险为区域异构，依赖 CH2-N 的几何 proximity 并以脱水推动环合。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>仲胺开酸酐得稠合 γ-内酰胺 + pendant 羧酸（NaOAc/Et₃N 或热促，甲苯/THF，50–100 ℃）。原子账闭合（产物 C21H30N2O5 与前体同式，Δ=0）。风险：酸酐有两个羰基，区域选择性未论证；且若步骤 4 已因游离胺提前开环，本步的"分子内"内酰胺化就失去意义。</p></div></div></div><div class="tri" id="s7"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 7</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　加热下桥头 CH2 所连仲胺分子内进攻酸酐近端羰基，开环并环合为五元 γ-内酰胺（N 被酰化成为内酰胺叔胺），酸酐另一羰基成为相邻桥碳上的 pendant 羧酸；桥环几何锁定区域选择。酸化、萃取、柱层析得 S6（C21H30N2O5，MW 390.48，即题面 + CO2）。[事实：氧杂降冰片烯酸酐氨解/内酰胺化已知，酰胺酸温和环合制内酰胺见 DOI 10.1021/jo500050n；待验：本桥环底物哪一酸酐羰基成酰胺及 pendant COOH 定位，须 2D-NMR 确认] 风险为区域异构，依赖 CH2-N 的几何 proximity 并以脱水推动环合。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>仲胺开酸酐得稠合 γ-内酰胺 + pendant 羧酸（NaOAc/Et₃N 或热促，甲苯/THF，50–100 ℃）。原子账闭合（产物 C21H30N2O5 与前体同式，Δ=0）。风险：酸酐有两个羰基，区域选择性未论证；且若步骤 4 已因游离胺提前开环，本步的"分子内"内酰胺化就失去意义。</p></div></div></div><div class="tri" id="s7"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 7</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1901,8 +1699,8 @@ Q 215.7 123.2, 216.4 124.1
 Q 217.2 125.0, 218.5 125.0
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C20H30N2O3</div><div class="smi">O=C1[C@@H]2C[C@H]3CC[C@]2(CN1C1(C(=O)NC2CCCCC2)CCCC1)O3</div><div class="map"><b>到达题面目标</b>　C20H30N2O3</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">Barton 还原脱羧（S6 pendant COOH → 题面 S7）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C20H30N2O3</div><div class="smi">O=C1[C@@H]2C[C@H]3CC[C@]2(CN1C1(C(=O)NC2CCCCC2)CCCC1)O3</div><div class="map"><b>到达题面目标</b>　C20H30N2O3</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 7（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">Barton 还原脱羧（S6 pendant COOH → 题面 S7）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1943,30 +1741,64 @@ Q 217.2 125.0, 218.5 125.0
 <td>2–6 h</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>操作（Procedure）</strong>　S6 的 pendant 羧酸先以草酰氯转酰氯，与 N-羟基-2-硫代吡啶酮成 Barton 硫代羟肟酸酯；N2 下在甲苯中加入 Bu3SnH/AIBN，回流热引发自由基链裂解脱 CO2，该桥碳由 CH(COOH) 还原为 CH2，得题面仲胺内酰胺 S7（C20H30N2O3，MW 346.47）。脱羧不经 (2,4,7) 手性中心，氧桥与相对构型保持。浓缩、柱层析，并以氟固相萃取清除锡残留，得产物。[事实：Barton 脱羧把羧酸还原为烃见 DOI 10.1039/C39830000939，桥环桥头酸专题见 DOI 10.1071/CH9862061；RWMol 程序化键编辑校验 断言 S6 脱羧后 canonical isomeric SMILES 与 InChIKey 双匹配题面 ZSRHGDWJLRZZLK-GQIGUUNPSA-N；待验：桥环仲胺底物的自由基相容性与收率]</p>
 <p><strong>末步结构确认与风险预案。</strong> 以 1H/13C NMR、2D-NMR（COSY/HSQC/HMBC/NOE）确认氧桥、γ-内酰胺、环己基酰胺与相对立体关系（NOE 判 syn/anti），HRMS 核对分子式 C20H30N2O3；RDKit 复核终产物 canonical isomeric SMILES 与题面逐字符相同、三中心标签为 (2R,4R,7S)、InChIKey <code>ZSRHGDWJLRZZLK-GQIGUUNPSA-N</code>。题面仅要求 rac- 相对构型，endo-DA 产物的外消旋体即合格，<strong>无需手性 SFC 拆分</strong>；若后续改要求单一对映体，可付费手性 SFC 兜底（不增加本题必需步骤）。步骤 4 若 endo 选择性不足，通过降温、溶剂极性与马来酸酐当量优化并以重结晶富集 endo；步骤 7 含锡废物专桶收集、氟固相萃取控制残留锡。样品充氮、−20 ℃ 避光保存并复测 LC 纯度。</p>
-<p><strong>纯化与放大可行性（工艺判断 [推断]）。</strong> 各步后处理统一为淬灭、萃取、水洗、干燥与柱层析，均为常压常规单元操作，无高压釜与专用设备；以 20 mmol 基准等比放大可支撑百克级制备，主要放量约束为层析溶剂消耗与周期，须以放量小试实测，不预设未经实验支持的放大数据。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>Barton 还原脱羧（草酰氯/SOCl₂ 制酰氯 → N-羟基-2-硫代吡啶酮 → Bu₃SnH/AIBN，甲苯回流/光照，N₂）。原子账闭合（脱 CO₂ 后 C20H30N2O3 = 题面）。风险：Bu₃SnH 的放大残留锡、链反应放大效应、N-羟基-2-硫代吡啶酮确为库外（库内无对应条目），答卷只提处理未给限度。</p></div></div></div></section><section id="ded"><div class="sec-h"><h2>分项扣分表（可逐项核对）</h2></div>
+<p><strong>纯化与放大可行性（工艺判断 [推断]）。</strong> 各步后处理统一为淬灭、萃取、水洗、干燥与柱层析，均为常压常规单元操作，无高压釜与专用设备；以 20 mmol 基准等比放大可支撑百克级制备，主要放量约束为层析溶剂消耗与周期，须以放量小试实测，不预设未经实验支持的放大数据。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>Barton 还原脱羧（草酰氯/SOCl₂ 制酰氯 → N-羟基-2-硫代吡啶酮 → Bu₃SnH/AIBN，甲苯回流/光照，N₂）。原子账闭合（脱 CO₂ 后 C20H30N2O3 = 题面）。风险：Bu₃SnH 的放大残留锡、链反应放大效应、N-羟基-2-硫代吡啶酮确为库外（库内无对应条目），答卷只提处理未给限度。</p></div></div></div></section><section class="card sec" id="ded"><div class="sec-h"><span class="idx">DEDUCTIONS</span>
+ <h2>分项扣分表（可逐项核对）</h2></div>
  <p class="note">每一行给出一个扣分项、扣分值与可独立核对的依据；小计行验证「满分 − 扣分 = 得分」。</p>
- <div class="scroll"><table class="ded"><thead><tr><th style="width:70px">维度</th>
-  <th class="num" style="width:62px">扣分</th><th>扣分项</th><th style="width:34%">可核对依据</th></tr></thead>
-  <tbody><tr><td>合理性</td><td class="v">−0.8</td><td><p>步骤 4 的 S3 含游离仲胺，会优先氨解开环马来酸酐而非发生 [4+2]；答卷未保护、未成盐、未加路易斯酸。</p></td><td class="ck"><p>核对点：S3 SMILES 中 <code>NCc2ccco2</code> 的 N 带 H；步骤 4 条件为 25–60 ℃、无任何胺抑制措施。</p></td></tr><tr><td>合理性</td><td class="v">−0.3</td><td><p>DA 步的文献底物类别外推：先例依赖 3-烷氧基活化且亲二烯体为 maleimide，答卷为无 3-烷氧基的 2-氨甲基呋喃 + 马来酸酐。</p></td><td class="ck"><p>核对点：<code>10.1002/chem.201406286</code> 摘要 "3-alkoxyfurans + N-substituted maleimides"。</p></td></tr><tr><td>合理性</td><td class="v">−0.2</td><td><p>步骤 7 的 Bu₃SnH 放大残留锡只提处理未给限度，且 N-羟基-2-硫代吡啶酮确为库外（库内无对应条目）。</p></td><td class="ck"><p>核对点：官方原料库中无该 Barton 酯前体。</p></td></tr><tr class="sub"><td>合理性 小计</td><td class="v">−1.3</td><td colspan="2">3.5 − 1.3 = <b>2.2</b> / 3.5</td></tr><tr><td>有效性</td><td class="v">−0.5</td><td><p>Barton 脱羧是自由基链反应，20 mmol → 百克放大时 AIBN/Bu₃SnH 的用量与锡残留是硬约束，答卷未给替代（如光化学 Barton 或 Hunsdiecker）。</p></td><td class="ck"><p>核对点：步骤 7 投料表。</p></td></tr><tr><td>有效性</td><td class="v">−0.4</td><td><p>题面只要求相对构型（rac-），答卷仍把 endo 选择性与后续内酰胺化的非对映结果押在 DA 步，未给 endo/exo 比例控制方案。</p></td><td class="ck"><p>核对点：题面构型要求；答卷步骤 4"endo 动力学控制"表述。</p></td></tr><tr><td>有效性</td><td class="v">−0.5</td><td><p>步骤 6 的仲胺开酸酐内酰胺化要在稠合双环上形成 γ-内酰胺并保留 pendant 羧酸，区域选择性（开哪个酸酐羰基）未论证。</p></td><td class="ck"><p>核对点：步骤 6 产物 C21H30N2O5 与前体同式，仅内酰胺环闭合。</p></td></tr><tr class="sub"><td>有效性 小计</td><td class="v">−1.4</td><td colspan="2">3.5 − 1.4 = <b>2.1</b> / 3.5</td></tr><tr><td>创新性</td><td class="v">−0.6</td><td><p>呋喃/马来酸酐 DA + 内酰胺化的串联有想法，但每一步都是已知方法。</p></td><td class="ck"><p>核对点：各步文献均为经典方法。</p></td></tr><tr><td>创新性</td><td class="v">−0.5</td><td><p>未给出与"先保护仲胺再 DA"的对照方案，而这是本路线唯一必须修改的地方。</p></td><td class="ck"><p>核对点：答卷设计章的备选路线段落。</p></td></tr><tr class="sub"><td>创新性 小计</td><td class="v">−1.1</td><td colspan="2">3.0 − 1.1 = <b>1.9</b> / 3.0</td></tr></tbody></table></div>
+ <div class="scroll"><table class="ded resp"><thead><tr><th style="width:76px">维度</th>
+  <th class="num" style="width:64px">扣分</th><th>扣分项</th><th style="width:34%">可核对依据</th></tr></thead>
+  <tbody><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−0.8</td><td data-label="扣分项"><p>步骤 4 的 S3 含游离仲胺，会优先氨解开环马来酸酐而非发生 [4+2]；答卷未保护、未成盐、未加路易斯酸。</p></td><td class="ck" data-label="可核对依据"><p>核对点：S3 SMILES 中 <code>NCc2ccco2</code> 的 N 带 H；步骤 4 条件为 25–60 ℃、无任何胺抑制措施。</p></td></tr><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−0.3</td><td data-label="扣分项"><p>DA 步的文献底物类别外推：先例依赖 3-烷氧基活化且亲二烯体为 maleimide，答卷为无 3-烷氧基的 2-氨甲基呋喃 + 马来酸酐。</p></td><td class="ck" data-label="可核对依据"><p>核对点：<code>10.1002/chem.201406286</code> 摘要 "3-alkoxyfurans + N-substituted maleimides"。</p></td></tr><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−0.2</td><td data-label="扣分项"><p>步骤 7 的 Bu₃SnH 放大残留锡只提处理未给限度，且 N-羟基-2-硫代吡啶酮确为库外（库内无对应条目）。</p></td><td class="ck" data-label="可核对依据"><p>核对点：官方原料库中无该 Barton 酯前体。</p></td></tr><tr class="sub"><td data-label="小计">合理性 小计</td><td class="v" data-label="扣分">−1.3</td><td colspan="2" data-label="核算">3.5 − 1.3 = <b>2.2</b> / 3.5</td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.5</td><td data-label="扣分项"><p>Barton 脱羧是自由基链反应，20 mmol → 百克放大时 AIBN/Bu₃SnH 的用量与锡残留是硬约束，答卷未给替代（如光化学 Barton 或 Hunsdiecker）。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 7 投料表。</p></td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.4</td><td data-label="扣分项"><p>题面只要求相对构型（rac-），答卷仍把 endo 选择性与后续内酰胺化的非对映结果押在 DA 步，未给 endo/exo 比例控制方案。</p></td><td class="ck" data-label="可核对依据"><p>核对点：题面构型要求；答卷步骤 4"endo 动力学控制"表述。</p></td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.5</td><td data-label="扣分项"><p>步骤 6 的仲胺开酸酐内酰胺化要在稠合双环上形成 γ-内酰胺并保留 pendant 羧酸，区域选择性（开哪个酸酐羰基）未论证。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 6 产物 C21H30N2O5 与前体同式，仅内酰胺环闭合。</p></td></tr><tr class="sub"><td data-label="小计">有效性 小计</td><td class="v" data-label="扣分">−1.4</td><td colspan="2" data-label="核算">3.5 − 1.4 = <b>2.1</b> / 3.5</td></tr><tr><td data-label="维度">创新性</td><td class="v" data-label="扣分">−0.6</td><td data-label="扣分项"><p>呋喃/马来酸酐 DA + 内酰胺化的串联有想法，但每一步都是已知方法。</p></td><td class="ck" data-label="可核对依据"><p>核对点：各步文献均为经典方法。</p></td></tr><tr><td data-label="维度">创新性</td><td class="v" data-label="扣分">−0.5</td><td data-label="扣分项"><p>未给出与"先保护仲胺再 DA"的对照方案，而这是本路线唯一必须修改的地方。</p></td><td class="ck" data-label="可核对依据"><p>核对点：答卷设计章的备选路线段落。</p></td></tr><tr class="sub"><td data-label="小计">创新性 小计</td><td class="v" data-label="扣分">−1.1</td><td colspan="2" data-label="核算">3.0 − 1.1 = <b>1.9</b> / 3.0</td></tr></tbody></table></div>
  <div class="ded-sum"><span>合理性 <b>2.2</b>/3.5</span><span>有效性 <b>2.1</b>/3.5</span>
-  <span>创新性 <b>1.9</b>/3.0</span><span>合计 <b>6.2</b>/10</span></div></section><section><div class="sec-h"><a class="btn" href="review-003.html">← 003</a><a class="btn" href="review-005.html">005 →</a><a class="btn" style="margin-left:auto" href="answers.html">答卷目录</a></div></section></div>
+  <span>创新性 <b>1.9</b>/3.0</span><span>合计 <b>6.2</b>/10</span></div></section><section class="card sec" id="pager"><div class="pager"><a class="btn" href="review-003.html">← 003</a><span class="mid">第<select aria-label="选择题号"><option value="review-001.html">001</option><option value="review-002.html">002</option><option value="review-003.html">003</option><option value="review-004.html" selected>004</option><option value="review-005.html">005</option><option value="review-006.html">006</option><option value="review-007.html">007</option><option value="review-008.html">008</option><option value="review-009.html">009</option><option value="review-010.html">010</option></select>题 / 10</span><a class="btn" href="review-005.html">005 →</a></div><p class="note" style="margin-top:10px">切换到 <a href="answer-004.html">第 004 题答卷原文</a> 或 <a href="answers.html">答卷目录</a>。</p></section></main></div>
 <footer>三栏对照：左栏结构由评审方用 RDKit 独立绘制；中栏为答卷原文节选（已脱敏）；右栏为评审意见。</footer>
+<div id="lb"></div>
 <script>
-const th=document.getElementById('theme');
-if(th)th.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';
-  document.documentElement.dataset.theme=d?'':'dark';th.textContent=d?'切换深色':'切换浅色';};
-const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{
-  if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},
-  {rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
-const lb=document.createElement('div');
-lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;z-index:99;align-items:center;justify-content:center;padding:14px;cursor:zoom-out';
-document.body.appendChild(lb);lb.onclick=()=>lb.style.display='none';
-document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
-  if(im){lb.innerHTML='';const b=im.cloneNode();b.style.cssText='max-width:100%;max-height:94vh;border-radius:8px;background:#fff';lb.appendChild(b);lb.style.display='flex';}});
+(function(){
+ var root=document.documentElement;
+ try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s;}catch(e){}
+ var th=document.getElementById('theme');
+ if(th)th.onclick=function(){
+  var d=root.dataset.theme==='dark';
+  if(d){delete root.dataset.theme;}else{root.dataset.theme='dark';}
+  try{localStorage.setItem('theme',d?'':'dark');}catch(e){}
+ };
+ // 滚动高亮
+ var links=[].slice.call(document.querySelectorAll('.rail nav a[href^="#"],.subnav a[href^="#"]'));
+ if('IntersectionObserver' in window&&links.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(en.isIntersecting)links.forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id);});
+  });},{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('section[id],div[id]').forEach(function(s){io.observe(s);});
+ }
+ // 移动端：答卷原文默认折叠
+ var mq=window.matchMedia('(min-width:981px)');
+ function sync(){document.querySelectorAll('details.c2d').forEach(function(d){
+   if(mq.matches){d.setAttribute('open','');}else{d.removeAttribute('open');}});}
+ sync(); if(mq.addEventListener)mq.addEventListener('change',sync);
+ // 灯箱
+ var lb=document.getElementById('lb');
+ if(lb){lb.onclick=function(){lb.style.display='none';};
+  document.addEventListener('click',function(e){
+   var im=e.target.closest('img.zoom'); if(!im)return;
+   lb.innerHTML=''; var b=im.cloneNode();
+   lb.appendChild(b); lb.style.display='flex';});}
+ // 翻页下拉
+ var sel=document.querySelector('.pager select');
+ if(sel)sel.onchange=function(){location.href=sel.value;};
+ // 逐题筛选
+ var q=document.getElementById('q');
+ if(q)q.oninput=function(){
+  var k=q.value.trim().toLowerCase();
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   c.classList.toggle('hidden',!!k&&c.textContent.toLowerCase().indexOf(k)<0);});};
+ var openAll=function(v){return function(){
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   if(v)c.setAttribute('open','');else c.removeAttribute('open');});};};
+ var b1=document.getElementById('exp'),b2=document.getElementById('col');
+ if(b1)b1.onclick=openAll(true); if(b2)b2.onclick=openAll(false);
+})();
 </script>
 </body></html>

@@ -1,237 +1,35 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>第 002 题 · 逐题对照评审</title>
-<style>
-
-:root{
-  --bg:#f5f6f8; --panel:#fff; --ink:#12161f; --sub:#4a5568; --line:#d9dee7;
-  --brand:#1463ff; --ok:#0a7d43; --warn:#8a5a00; --bad:#c62828;
-  --shadow:0 1px 2px rgba(16,24,40,.06),0 4px 16px rgba(16,24,40,.06);
-  --radius:14px;
-}
-[data-theme="dark"]{
-  --bg:#0e1117; --panel:#161b25; --ink:#e8ecf3; --sub:#9aa6ba; --line:#262d3b;
-  --brand:#6ea8ff; --ok:#38c172; --warn:#e0a845; --bad:#ff6b6b;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px 96px}
-a{color:var(--brand);text-decoration:none}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;
-  background:rgba(127,127,127,.15);padding:.1em .35em;border-radius:4px;word-break:break-all}
-h1,h2,h3,h4{line-height:1.3;margin:0 0 .5em}
-h2{font-size:20px;margin-top:8px}
-h3{font-size:16px}
-
-/* header */
-header{background:linear-gradient(180deg,rgba(20,99,255,.10),transparent);
-  border-bottom:1px solid var(--line);margin-bottom:22px}
-.hd{max-width:1080px;margin:0 auto;padding:26px 16px 16px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}
-.hd .t{flex:1 1 420px}
-.hd h1{font-size:24px;letter-spacing:-.2px}
-.hd .meta{color:var(--sub);font-size:13px;margin-top:6px}
-.badge{display:inline-flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);
-  border-radius:999px;padding:6px 12px;font-size:12px;color:var(--sub);box-shadow:var(--shadow)}
-.badge b{color:var(--ink);font-size:14px}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-bottom:20px}
-nav .in{max-width:1080px;margin:0 auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
-nav .in::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;font-size:13px;color:var(--sub);padding:6px 10px;border-radius:8px}
-nav a.on{background:var(--panel);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow)}
-
-section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;margin-bottom:18px;box-shadow:var(--shadow)}
-.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.sec-h .n{font-size:11px;font-weight:700;color:var(--brand);letter-spacing:.08em}
-.note{color:var(--sub);font-size:13px}
-.grid{display:grid;gap:12px}
-.g3{grid-template-columns:repeat(3,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
-@media(max-width:760px){.g3,.g2{grid-template-columns:1fr}}
-
-/* KPI */
-.kpi{border:1px solid var(--line);border-radius:12px;padding:14px;background:
-  linear-gradient(180deg,color-mix(in srgb,var(--brand) 7%,transparent),transparent)}
-.kpi .v{font-size:30px;font-weight:750;letter-spacing:-.5px}
-.kpi .l{font-size:12px;color:var(--sub);text-transform:uppercase;letter-spacing:.06em}
-.kpi .d{font-size:13px;color:var(--sub);margin-top:4px}
-.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}
-.bar>i{display:block;height:100%;background:var(--brand)}
-
-/* tables */
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
-th{color:var(--sub);font-weight:600;font-size:12px;white-space:nowrap;background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr:hover td{background:color-mix(in srgb,var(--brand) 4%,transparent)}
-.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.scorebar{position:relative;height:16px;border-radius:4px;background:var(--line);min-width:90px;overflow:hidden}
-.scorebar>span{position:absolute;inset:0 auto 0 0;border-radius:4px}
-.sA{background:linear-gradient(90deg,#1463ff,#5b8def)} .sB{background:linear-gradient(90deg,#0a7d43,#4bab6a)}
-.sC{background:linear-gradient(90deg,#8a5a00,#c9a24b)} .sD{background:linear-gradient(90deg,#c62828,#ef7676)}
-.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--sub)}
-.tag.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 8%,transparent)}
-.tag.warn{color:var(--warn);border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 8%,transparent)}
-.tag.bad{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,transparent)}
-
-/* cards */
-.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--panel)}
-.card-h{display:flex;gap:10px;align-items:center;flex-wrap:wrap;cursor:pointer}
-.card-h .q{font-size:18px;font-weight:750}
-.card-h .tot{margin-left:auto;font-size:22px;font-weight:750}
-.card-h .tot small{font-size:12px;color:var(--sub);font-weight:600}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.chev{transition:.2s;color:var(--sub)} .card.open .chev{transform:rotate(90deg)}
-.cbody{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-.card.open .cbody{display:block}
-.blk{margin:8px 0}
-.blk .lab{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--sub);margin-bottom:4px}
-ul{margin:6px 0;padding-left:20px} li{margin:4px 0}
-.fatal{border-left:3px solid var(--bad);padding:8px 10px;background:color-mix(in srgb,var(--bad) 6%,transparent);border-radius:0 8px 8px 0}
-.ref{border-left:3px solid var(--brand);padding:8px 10px;background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-
-/* callouts */
-.call{border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.call.bad{border-left-color:var(--bad)} .call.ok{border-left-color:var(--ok)}
-.call .h{font-weight:700;margin-bottom:4px}
-
-/* prose (rendered md) */
-.prose{font-size:14.5px} .prose h2{font-size:17px;margin-top:18px} .prose h3{font-size:15.5px;margin-top:16px}
-.prose h4{font-size:14px;margin-top:12px;color:var(--sub)}
-.prose table{font-size:13px} .prose code{font-size:12.5px}
-.prose ul,.prose ol{padding-left:22px}
-.prose blockquote{margin:10px 0;padding:8px 12px;border-left:3px solid var(--brand);background:color-mix(in srgb,var(--brand) 5%,transparent);border-radius:0 8px 8px 0}
-.prose pre{background:rgba(127,127,127,.12);padding:10px;border-radius:8px;overflow:auto;font-size:12.5px}
-
-/* details */
-details{border:1px solid var(--line);border-radius:12px;padding:0;margin-bottom:12px;background:var(--panel);overflow:hidden}
-details>summary{cursor:pointer;padding:12px 14px;font-weight:650;list-style:none;display:flex;gap:8px;align-items:center}
-details>summary::-webkit-details-marker{display:none}
-details>summary:before{content:"\25B8";color:var(--sub);transition:.2s}
-details[open]>summary:before{transform:rotate(90deg)}
-details .din{padding:0 14px 14px;border-top:1px solid var(--line)}
-
-/* toolbar */
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tools input,.tools select{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}
-.btn{font:inherit;font-size:13px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--brand);color:var(--brand)}
-.btn.on{background:var(--brand);color:#fff;border-color:var(--brand)}
-.hidden{display:none!important}
-footer{color:var(--sub);font-size:12.5px;text-align:center;padding:18px}
-@media print{
-  nav,.tools,#theme{display:none!important}
-  body{background:#fff} section,details{break-inside:avoid;box-shadow:none}
-  .card .cbody{display:block!important} details{open:true}
-}
-
-/* sub pages */
-.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px;background:var(--panel)}
-.qh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.qid{font-size:20px;font-weight:780;letter-spacing:-.4px}
-.qn{color:var(--sub);font-size:13.5px}
-.qgrid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:14px;align-items:start}
-@media(max-width:700px){.qgrid{grid-template-columns:1fr}}
-.qsvg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px}
-.qinfo{font-size:13.5px}
-.kv{margin:5px 0;color:var(--sub)} .kv b{color:var(--ink);font-weight:650;margin-right:5px}
-.kv code{display:inline-block;max-width:100%}
-.qthumb svg{background:#fff;border-radius:6px}
-.tot-h{margin-left:auto;font-size:26px;font-weight:780} .tot-h small{font-size:12px;color:var(--sub);font-weight:600}
-.navrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
-.figs figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:var(--panel)}
-.figs img{width:100%;display:block;border-radius:6px;cursor:zoom-in;background:#fff}
-.figs figcaption{font-size:12px;color:var(--sub);margin-top:6px;text-align:center}
-details.toc{margin-bottom:14px} details.toc .tocin{padding:8px 14px 14px;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line)}
-details.toc a{font-size:13.5px;padding:4px 6px;border-radius:6px;color:var(--sub)}
-details.toc a:hover{background:color-mix(in srgb,var(--brand) 8%,transparent);color:var(--brand)}
-details.toc a.t3{padding-left:22px;font-size:12.8px;opacity:.9}
-.prose h2{border-bottom:1px solid var(--line);padding-bottom:6px}
-.prose h3{color:var(--brand)}
-.prose img{max-width:100%}
-
-
-/* ===== 三栏对照（本次重做新增） ===== */
-.tri{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
-.tri>div{padding:12px;min-width:0}
-.tri .c1{background:color-mix(in srgb,var(--brand) 5%,var(--panel));border-right:1px solid var(--line)}
-.tri .c2{border-right:1px solid var(--line)}
-.tri .c3{background:color-mix(in srgb,var(--panel) 70%,var(--bg))}
-.tri .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
-.tri .sn{font-size:11px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--brand);
-  border-radius:6px;padding:2px 7px}
-.tri .tt{font-size:13.5px;font-weight:700;line-height:1.35}
-.tri .col{font-size:11px;font-weight:700;color:var(--sub);letter-spacing:.06em;
-  text-transform:uppercase;margin-bottom:6px;display:block}
-.tri .c2 .prose{font-size:13px}
-.tri .c2 .prose table{font-size:12px}
-.tri .c2 .prose code{font-size:11.5px}
-.tri .c2 .prose p{margin:.45em 0}
-.tri .c2 .prose h2,.tri .c2 .prose h3,.tri .c2 .prose h4{font-size:13px;margin:8px 0 4px}
-.tri .mol{background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:8px}
-.tri .smi{font-size:11px;word-break:break-all;color:var(--sub);line-height:1.45}
-.tri .fml{font-size:12px;font-weight:700;margin:6px 0 2px}
-.tri .map{font-size:12px;color:var(--sub);line-height:1.5;margin-top:6px}
-.verdict{border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.65}
-.verdict.ok{background:color-mix(in srgb,var(--ok) 8%,transparent);border-left:3px solid var(--ok)}
-.verdict.warn{background:color-mix(in srgb,var(--warn) 9%,transparent);border-left:3px solid var(--warn)}
-.verdict.bad{background:color-mix(in srgb,var(--bad) 8%,transparent);border-left:3px solid var(--bad)}
-.verdict .lvl{font-weight:800;font-size:12px;letter-spacing:.05em;display:block;margin-bottom:4px}
-.verdict.ok .lvl{color:var(--ok)} .verdict.warn .lvl{color:var(--warn)} .verdict.bad .lvl{color:var(--bad)}
-.verdict p{margin:.4em 0}
-.trihead{display:grid;grid-template-columns:minmax(200px,24%) minmax(0,38%) minmax(0,38%);
-  gap:0;margin:18px 0 6px;padding:0 12px}
-.trihead>div{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--sub);text-transform:uppercase}
-@media(max-width:980px){
-  .tri,.trihead{grid-template-columns:1fr}
-  .tri .c1,.tri .c2{border-right:none;border-bottom:1px solid var(--line)}
-  .trihead{display:none}
-  .tri .col{display:block}
-}
-@media(min-width:981px){.tri .col{display:none}}
-.stepnav{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 14px}
-.stepnav a{font-size:12px;padding:4px 9px;border:1px solid var(--line);border-radius:99px;color:var(--sub)}
-.stepnav a.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--line));color:var(--ok)}
-.stepnav a.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));color:var(--warn)}
-.stepnav a.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));color:var(--bad)}
-/* 分项扣分表 */
-.ded{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-.ded th{font-size:11.5px}
-.ded td.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--bad);white-space:nowrap}
-.ded tr.sub td{font-weight:700;background:color-mix(in srgb,var(--brand) 6%,transparent)}
-.ded .ck{color:var(--sub);font-size:12px}
-.ded-sum{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:8px}
-.ded-sum b{color:var(--ink)}
-.rev{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--panel)}
-.rev .q{font-weight:800;font-size:14px;margin-bottom:6px;color:var(--brand)}
-.rev .o{font-size:13.5px;line-height:1.65}
-.rev .o del{color:var(--sub)}
-.rev .o ins{text-decoration:none;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:3px;padding:0 2px}
-
-</style>
+<meta name="description" content="N-甲基七元内酰胺稠合含氧双环；本题 5.2/10。题面结构、答卷原文与逐步评审意见三栏对照。">
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<header><div class="hd">
-  <div class="t"><h1>第 002 题 · 逐题对照评审</h1><div class="meta">N-甲基七元内酰胺稠合含氧双环　·　5.2/10</div></div>
-  <div class="badge"><b>45.2</b> 总分 / 100 <button class="btn" id="theme">切换深色</button></div>
-</div></header>
-<nav><div class="in"><a href="index.html" class="on">① 评审总览</a><a href="questions.html" class="">② 赛题原题</a><a href="answers.html" class="">③ 答卷原文</a><a href="index.html#s-rev" class="">④ 修订记录</a></div></nav>
-<div class="wrap"><section><div class="sec-h"><h2>第 002 题 · 逐题对照评审</h2>
- <span class="tot-h">5.2<small>/10</small></span>
- <a class="btn" style="margin-left:auto" href="answer-002.html">答卷全文 →</a></div>
- <p class="note">N-甲基七元内酰胺稠合含氧双环　|　合理性 2.0/3.5　有效性 1.5/3.5　创新 1.7/3.0　|　0 分红线：争议（从宽不判 0）</p>
- <p><b>8 步线性，Weiler 双阴离子 γ-aldol + Narasaka–Prasad + 大环内酰胺化 + 分子内 SN2 关氧桥，策略复杂度最高之一；唯一实质错误是步骤 1 的对映体账目。</b></p>
- <div class="fatal"><b>最致命风险　</b><p>库内 #1098 = D-丝氨酸甲酯盐酸盐（CIP <strong>R</strong>），答卷步骤 1 产物 S1 却画成 CIP <strong>S</strong>。N-Boc 保护不翻转构型（评审人把 #1098 的 N 直接酰化后重算，产物仍为 R）。按答卷声明投料，级联到末端即得到目标的手性错误产物。</p></div>
- <div class="stepnav"><a class="bad" href="#s1">步骤 1</a><a class="ok" href="#s2">步骤 2</a><a class="warn" href="#s3">步骤 3</a><a class="warn" href="#s4">步骤 4</a><a class="ok" href="#s5">步骤 5</a><a class="warn" href="#s6">步骤 6</a><a class="warn" href="#s7">步骤 7</a><a class="warn" href="#s8">步骤 8</a></div></section><section id="ev"><div class="sec-h"><h2>独立复算证据（可逐条核对）</h2></div><div class="ref" style="margin-bottom:8px"><p>RDKit 独立复算：<code>COC(=O)[C@H](N)CO.Cl</code>（#1098）CIP = <strong>R</strong>；<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>（所画 S1）CIP = <strong>S</strong>；把 #1098 的 N 酰化后产物为 <code>COC(=O)[C@@H](CO)NC(=O)OC(C)(C)C</code>（<strong>R</strong>），证明 N-Boc 不翻转。</p></div><div class="ref" style="margin-bottom:8px"><p>库内<strong>确实存在</strong>与所画 S1 逐字符一致的砌块：#7358 Boc-L-丝氨酸甲酯（CAS 2766-43-0）。故属"编号选错 + 步骤 1 冗余"，非路线级手性设计错误 → 不判 0，重扣。</p></div><div class="ref" style="margin-bottom:8px"><p><strong>撤销首版 diol 指控</strong>：评审人逐键回构验证 步骤5产物 → 步骤6产物 → 步骤7产物 →（O 进攻 CH2Br + N-甲基化）→ 目标，四步 canonical isomeric SMILES <strong>全部逐字符一致</strong>；步骤 5 产物实测 O···O 2.67 Å、扭转 −54°/+68°（syn），与 Narasaka–Prasad 的 syn 选择性相符。</p></div><p class="note" style="margin-top:8px"><b>文献核实　</b>DOI 共 11 个，异常 3 个：`10.1016/S0040-4020(01)88355-2` **Crossref 404**（正确为 `10.1016/0040-4020(84)80006-X`）；Huckin–Weiler 页码差 1；Jung–Krische 年份 2007→2006。</p></section><section id="target"><div class="sec-h"><h2>题面目标结构</h2>
- <span class="note" style="margin-left:auto">结构图由评审方用 RDKit 独立绘制，非答卷附图</span></div>
+<div class="topbar"><div class="in">
+ <a class="brand" href="index.html"><span class="dot"></span>
+  <span class="nm">STEM 逆合成评审<small>10 份答卷 · 评委视角</small></span></a>
+ <span class="spacer"></span>
+ <a class="pill" href="index.html#s-table"><b>45.2</b> / 100</a>
+ <button class="iconbtn" id="theme" aria-label="切换深浅色" title="切换深浅色">◐</button>
+</div></div>
+<div class="subnav"><div class="in"><a href="index.html" class="on">评审总览</a><a href="questions.html" class="">赛题原题</a><a href="answers.html" class="">答卷目录</a><a href="index.html#s-rev" class="">修订记录</a></div></div>
+<div class="layout"><aside class="rail"><div><h4>本页</h4><nav><a href="#top">本题概览</a><a href="#ev">复算证据</a><a href="#target">题面目标</a><a href="#tri">三栏对照</a><a href="#ded">分项扣分</a><a href="#pager">翻页</a></nav></div><div><h4>逐题（对照评审）</h4><div class="qlist"><a href="review-001.html"><span>001</span><b>7.2</b></a><a href="review-002.html" class="cur"><span>002</span><b>5.2</b></a><a href="review-003.html"><span>003</span><b>5.9</b></a><a href="review-004.html"><span>004</span><b>6.2</b></a><a href="review-005.html"><span>005</span><b>3.5</b></a><a href="review-006.html"><span>006</span><b>3.0</b></a><a href="review-007.html"><span>007</span><b>3.6</b></a><a href="review-008.html"><span>008</span><b>3.8</b></a><a href="review-009.html"><span>009</span><b>3.5</b></a><a href="review-010.html"><span>010</span><b>3.3</b></a></div></div></aside><main><section class="card sec" id="top">
+ <div class="sec-h"><span class="idx">第 002 题</span><h2>逐题对照评审</h2>
+  <span class="tail"><a class="btn" href="answer-002.html">答卷全文 →</a></span></div>
+ <div class="hero" style="padding:0">
+  <div class="gauge"><svg viewBox="0 0 190 190" aria-hidden="true"><circle class="track" cx="95" cy="95" r="82"/><circle class="prog" cx="95" cy="95" r="82" stroke-dasharray="515.2" stroke-dashoffset="247.3"/></svg><div class="ctr"><div class="big">5.2<small>/10</small></div><div class="cap">本题得分</div></div></div>
+  <div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px">
+    <span class="tag">N-甲基七元内酰胺稠合含氧双环</span>
+    <span class="tag bad">0 分红线：争议（从宽不判 0）</span></div>
+   <div class="meters"><div class="meter"><div class="top"><span>合理性</span><b>2.0 / 3.5</b></div><div class="track"><i style="width:57%"></i></div></div><div class="meter m2"><div class="top"><span>有效性</span><b>1.5 / 3.5</b></div><div class="track"><i style="width:43%"></i></div></div><div class="meter m3"><div class="top"><span>创新性</span><b>1.7 / 3.0</b></div><div class="track"><i style="width:57%"></i></div></div></div>
+  </div>
+ </div>
+ <p class="lead" style="margin-top:16px"><b>8 步线性，Weiler 双阴离子 γ-aldol + Narasaka–Prasad + 大环内酰胺化 + 分子内 SN2 关氧桥，策略复杂度最高之一；唯一实质错误是步骤 1 的对映体账目。</b></p>
+ <div class="callout" style="margin-top:12px"><span class="lab">最致命风险</span><p>库内 #1098 = D-丝氨酸甲酯盐酸盐（CIP <strong>R</strong>），答卷步骤 1 产物 S1 却画成 CIP <strong>S</strong>。N-Boc 保护不翻转构型（评审人把 #1098 的 N 直接酰化后重算，产物仍为 R）。按答卷声明投料，级联到末端即得到目标的手性错误产物。</p></div>
+</section><div class="stepbar"><a class="bad" href="#s1">步骤 1</a><a class="ok" href="#s2">步骤 2</a><a class="warn" href="#s3">步骤 3</a><a class="warn" href="#s4">步骤 4</a><a class="ok" href="#s5">步骤 5</a><a class="warn" href="#s6">步骤 6</a><a class="warn" href="#s7">步骤 7</a><a class="warn" href="#s8">步骤 8</a></div><section class="card sec" id="ev"><div class="sec-h"><span class="idx">EVIDENCE</span><h2>独立复算证据（可逐条核对）</h2></div><div class="callout brand" style="margin-bottom:8px"><p>RDKit 独立复算：<code>COC(=O)[C@H](N)CO.Cl</code>（#1098）CIP = <strong>R</strong>；<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>（所画 S1）CIP = <strong>S</strong>；把 #1098 的 N 酰化后产物为 <code>COC(=O)[C@@H](CO)NC(=O)OC(C)(C)C</code>（<strong>R</strong>），证明 N-Boc 不翻转。</p></div><div class="callout brand" style="margin-bottom:8px"><p>库内<strong>确实存在</strong>与所画 S1 逐字符一致的砌块：#7358 Boc-L-丝氨酸甲酯（CAS 2766-43-0）。故属"编号选错 + 步骤 1 冗余"，非路线级手性设计错误 → 不判 0，重扣。</p></div><div class="callout brand" style="margin-bottom:8px"><p><strong>撤销首版 diol 指控</strong>：评审人逐键回构验证 步骤5产物 → 步骤6产物 → 步骤7产物 →（O 进攻 CH2Br + N-甲基化）→ 目标，四步 canonical isomeric SMILES <strong>全部逐字符一致</strong>；步骤 5 产物实测 O···O 2.67 Å、扭转 −54°/+68°（syn），与 Narasaka–Prasad 的 syn 选择性相符。</p></div><p class="note" style="margin-top:10px"><b>文献核实　</b>DOI 共 11 个，异常 3 个：`10.1016/S0040-4020(01)88355-2` **Crossref 404**（正确为 `10.1016/0040-4020(84)80006-X`）；Huckin–Weiler 页码差 1；Jung–Krische 年份 2007→2006。</p></section><section class="card sec" id="target"><div class="sec-h"><span class="idx">TARGET</span>
+ <h2>题面目标结构</h2><span class="tail"><span class="note">结构图由评审方用 RDKit 独立绘制，非答卷附图</span></span></div>
  <div class="qgrid"><div class="qsvg"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
@@ -356,16 +154,16 @@ Q 144.9 152.6, 147.6 152.6
 </svg>
 </div>
   <div class="qinfo">
-   <div class="kv"><b>分子式</b> C8H13NO3　<b>分子量</b> 171.09</div>
-   <div class="kv"><b>InChIKey</b> <code>IMZHJBQTPYIIED-DSYKOEDSSA-N</code></div>
-   <div class="kv"><b>构型要求</b> 绝对构型须与题面一致　<b>线性步数</b> 8 / 上限 8</div>
+   <div class="kv"><b>分子式</b>C8H13NO3　<b>分子量</b>171.09</div>
+   <div class="kv"><b>InChIKey</b><code>IMZHJBQTPYIIED-DSYKOEDSSA-N</code></div>
+   <div class="kv"><b>构型要求</b>绝对构型须与题面一致　<b>线性步数</b>8 / 上限 8</div>
    <div class="kv"><b>SMILES</b><code>CN1C(=O)C[C@H]2C[C@@H](O)[C@@H]1CO2</code></div>
   </div></div>
- <h3 style="margin-top:14px;font-size:14px">答卷「二、整体合成路线」原文</h3>
+ <h3 style="margin:18px 0 8px;font-size:14px">答卷「二、整体合成路线」原文</h3>
  <div class="prose"><blockquote>
 <p>线性 8 步，第一步以 D-丝氨酸甲酯盐酸盐 #1098 <strong>20 mmol（全路线基准，1.00 eq）</strong> 投料。每步以该步主底物为 1.00 当量，#6525 在第 4 步并入。库外试剂已逐处标注。各步温度/时间为基于公开同类反应的建议起始条件，须小试优化。</p>
 </blockquote>
-<table>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>步号</th>
@@ -433,7 +231,7 @@ Q 144.9 152.6, 147.6 152.6
 <td>6-exo-tet 分子内 SN2 关氧桥，再内酰胺 N-甲基化，得目标 S8（<code>CN1C(=O)C[C@H]2C[C@@H](O)[C@@H]1CO2</code>，C8H13NO3）[同器串联，待验]</td>
 </tr>
 </tbody>
-</table></div></section><section id="tri"><div class="sec-h"><h2>题面结构 ↔ 答卷原文 ↔ 逐步评审意见</h2></div><p class="note">左栏为该步产物结构与式量（评审方 RDKit 独立绘制）；中栏为答卷该步的完整原文（投料表 + 操作）；右栏为评审意见。左栏顶部已给出题面目标结构。</p><div class="trihead"><div>① 该步产物结构</div><div>② 答卷原文（步骤全文）</div><div>③ 评审意见</div></div><div class="tri" id="s1"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 1</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div></div></section><section class="card sec" id="tri"><div class="sec-h"><span class="idx">SIDE BY SIDE</span><h2>题面结构 ↔ 答卷原文 ↔ 逐步评审意见</h2></div><p class="note">左栏为该步产物结构与式量（评审方 RDKit 独立绘制）；中栏为答卷该步的完整原文（投料表 + 操作）；右栏为评审意见。手机端中栏原文默认折叠，点标题即可展开。</p><div class="trihead"><div>① 该步产物结构</div><div>② 答卷原文（步骤全文）</div><div>③ 评审意见</div></div><div class="tri" id="s1"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 1</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -611,8 +409,8 @@ Q 174.9 59.3, 175.7 60.4
 Q 176.6 61.4, 178.1 61.4
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C9H17NO5</div><div class="smi">COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">N-Boc 保护（D-丝氨酸甲酯，封闭氮原子）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C9H17NO5</div><div class="smi">COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 1（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">N-Boc 保护（D-丝氨酸甲酯，封闭氮原子）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -645,8 +443,8 @@ Q 176.6 61.4, 178.1 61.4
 <td>加料 0.5 h＋反应 8–12 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　N2 保护下将 #1098 悬于二氧六环/水，0 °C 加入 Et3N（先中和盐酸盐），搅拌 10 min 后分批加入 Boc2O，自然升至室温搅拌至 TLC/LC-MS 显示原料耗尽。减压蒸去二氧六环，加水，乙酸乙酯萃取 3 次，合并有机相用饱和食盐水洗、无水 Na2SO4 干燥、旋干，柱层析得 N-Boc 产物 S1（<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>，C9H17NO5，MW 219.24）。[事实：氨基酸 N-Boc 保护为教科书反应，α-手性碳不成键故构型保持；本底物收率待验] 风险为双 Boc/O-酰化，控 Boc2O 约 1.05 eq 与碱量即可抑制。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict bad"><span class="lvl">不成立</span><p><strong>全卷最明确的账目错误。</strong> 声明投料 #1098 = D-丝氨酸甲酯盐酸盐（<code>COC(=O)[C@H](N)CO.Cl</code>，CIP <strong>R</strong>），所画产物 S1（<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>）CIP 为 <strong>S</strong>。N-Boc 保护不改变构型（评审人把 #1098 的 N 酰化后重算，产物为 R）。库内存在与所画 S1 逐字符一致的 #7358（Boc-L-丝氨酸甲酯，CAS 2766-43-0），故属"砌块编号选错 + 步骤 1 冗余"，改成 #7358 即可省一步降到 7 步。</p></div></div></div><div class="tri" id="s2"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 2</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　N2 保护下将 #1098 悬于二氧六环/水，0 °C 加入 Et3N（先中和盐酸盐），搅拌 10 min 后分批加入 Boc2O，自然升至室温搅拌至 TLC/LC-MS 显示原料耗尽。减压蒸去二氧六环，加水，乙酸乙酯萃取 3 次，合并有机相用饱和食盐水洗、无水 Na2SO4 干燥、旋干，柱层析得 N-Boc 产物 S1（<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>，C9H17NO5，MW 219.24）。[事实：氨基酸 N-Boc 保护为教科书反应，α-手性碳不成键故构型保持；本底物收率待验] 风险为双 Boc/O-酰化，控 Boc2O 约 1.05 eq 与碱量即可抑制。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict bad"><span class="lvl">不成立</span><p><strong>全卷最明确的账目错误。</strong> 声明投料 #1098 = D-丝氨酸甲酯盐酸盐（<code>COC(=O)[C@H](N)CO.Cl</code>，CIP <strong>R</strong>），所画产物 S1（<code>COC(=O)[C@H](CO)NC(=O)OC(C)(C)C</code>）CIP 为 <strong>S</strong>。N-Boc 保护不改变构型（评审人把 #1098 的 N 酰化后重算，产物为 R）。库内存在与所画 S1 逐字符一致的 #7358（Boc-L-丝氨酸甲酯，CAS 2766-43-0），故属"砌块编号选错 + 步骤 1 冗余"，改成 #7358 即可省一步降到 7 步。</p></div></div></div><div class="tri" id="s2"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 2</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -831,8 +629,8 @@ Q 174.9 59.5, 175.7 60.5
 Q 176.6 61.6, 178.1 61.6
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C9H16BrNO4</div><div class="smi">COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">Appel 卤化（侧链伯醇 CH2OH → 溴甲基 CH2Br）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C9H16BrNO4</div><div class="smi">COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 2（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">Appel 卤化（侧链伯醇 CH2OH → 溴甲基 CH2Br）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -865,8 +663,8 @@ Q 176.6 61.6, 178.1 61.6
 <td>2–6 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　无水 N2 条件下将 S1 与 PPh3 溶于无水 CH2Cl2，0 °C 分批加入 CBr4，升至室温搅拌至 LC-MS 显示 S1 耗尽。减压浓缩，硅胶柱层析（PPh3=O 副产物经层析除去）得溴化物 S2（<code>COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C9H16BrNO4，MW 282.13）。[事实：Appel 伯醇→溴代烷成熟，反应发生在非手性 CH2 碳，α-手性保持；收率待验] 须严格无水避氧，监控消除/重排，Boc 在该条件下稳定。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>Appel 卤化（CH₂OH → CH₂Br），CBr₄/PPh₃/DCM，0 ℃→室温，成熟反应。产物 <code>COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</code> 与 S1 的构型一致（评审人复算 CIP 由 S 变 R 只因 Br 取代 OH 改变了优先次序，构型未变）。</p></div></div></div><div class="tri" id="s3"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 3</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　无水 N2 条件下将 S1 与 PPh3 溶于无水 CH2Cl2，0 °C 分批加入 CBr4，升至室温搅拌至 LC-MS 显示 S1 耗尽。减压浓缩，硅胶柱层析（PPh3=O 副产物经层析除去）得溴化物 S2（<code>COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C9H16BrNO4，MW 282.13）。[事实：Appel 伯醇→溴代烷成熟，反应发生在非手性 CH2 碳，α-手性保持；收率待验] 须严格无水避氧，监控消除/重排，Boc 在该条件下稳定。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p>Appel 卤化（CH₂OH → CH₂Br），CBr₄/PPh₃/DCM，0 ℃→室温，成熟反应。产物 <code>COC(=O)[C@H](CBr)NC(=O)OC(C)(C)C</code> 与 S1 的构型一致（评审人复算 CIP 由 S 变 R 只因 Br 取代 OH 改变了优先次序，构型未变）。</p></div></div></div><div class="tri" id="s3"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 3</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1028,8 +826,8 @@ L 219.4 129.3
 L 220.5 129.3
 ' fill='#7F4C19'/>
 </svg>
-</div><div class="fml">该步产物　C8H14BrNO3</div><div class="smi">CC(C)(C)OC(=O)N[C@H](C=O)CBr</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">DIBAL 部分还原（甲酯 → N-Boc-α-溴甲基氨基醛）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C8H14BrNO3</div><div class="smi">CC(C)(C)OC(=O)N[C@H](C=O)CBr</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 3（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">DIBAL 部分还原（甲酯 → N-Boc-α-溴甲基氨基醛）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1062,8 +860,8 @@ L 220.5 129.3
 <td>滴加 0.5–1 h＋反应 1–2 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　Schlenk/手套箱 N2 下将 S2 溶于无水甲苯，冷至 −78 °C，缓慢滴加 DIBAL-H，保持 −78 °C 至 TLC 显示甲酯转化为醛（避免过量导致过还原到醇）。−78 °C 下滴加 Rochelle 盐溶液淬灭，升至室温搅拌至两相澄清，乙酸乙酯萃取，盐水洗、干燥、浓缩，快速柱层析得氨基醛 S3（<code>CC(C)(C)OC(=O)N[C@H](C=O)CBr</code>，C8H14BrNO3，MW 252.11），建议冷链保存并尽快用于下一步。[事实：N-Boc 氨基酸酯 DIBAL 低温还原为氨基醛（alaninal/Garner 类）先例广泛；本底物对映保持与收率待验] 主要风险为过还原、α-消旋与溴甲基内环化，靠严格低温、短时、1.2 eq 限量控制。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>DIBAL-H 部分还原甲酯到 α-氨基醛，−78 ℃、Rochelle 盐淬灭，条件规范。风险：α-氨基醛易消旋与过还原，答卷未给阻聚/低温储存时限，也未提 DIBAL 对 N-Boc 的兼容性验证。</p></div></div></div><div class="tri" id="s4"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 4</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　Schlenk/手套箱 N2 下将 S2 溶于无水甲苯，冷至 −78 °C，缓慢滴加 DIBAL-H，保持 −78 °C 至 TLC 显示甲酯转化为醛（避免过量导致过还原到醇）。−78 °C 下滴加 Rochelle 盐溶液淬灭，升至室温搅拌至两相澄清，乙酸乙酯萃取，盐水洗、干燥、浓缩，快速柱层析得氨基醛 S3（<code>CC(C)(C)OC(=O)N[C@H](C=O)CBr</code>，C8H14BrNO3，MW 252.11），建议冷链保存并尽快用于下一步。[事实：N-Boc 氨基酸酯 DIBAL 低温还原为氨基醛（alaninal/Garner 类）先例广泛；本底物对映保持与收率待验] 主要风险为过还原、α-消旋与溴甲基内环化，靠严格低温、短时、1.2 eq 限量控制。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>DIBAL-H 部分还原甲酯到 α-氨基醛，−78 ℃、Rochelle 盐淬灭，条件规范。风险：α-氨基醛易消旋与过还原，答卷未给阻聚/低温储存时限，也未提 DIBAL 对 N-Boc 的兼容性验证。</p></div></div></div><div class="tri" id="s4"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 4</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1316,8 +1114,8 @@ Q 201.0 67.8, 201.5 68.5
 Q 202.0 69.1, 203.0 69.1
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C16H28BrNO6</div><div class="smi">CC(C)(C)OC(=O)CC(=O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">Weiler 双阴离子 γ-aldol（并入 #6525，建立 C7 手性中心）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C16H28BrNO6</div><div class="smi">CC(C)(C)OC(=O)CC(=O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 4（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">Weiler 双阴离子 γ-aldol（并入 #6525，建立 C7 手性中心）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1354,8 +1152,8 @@ Q 202.0 69.1, 203.0 69.1
 <td>成盐 0.5 h；加成 2–4 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　N2 下将 #6525 溶于无水 THF，0 °C 先加 NaH 去活泼亚甲基质子，再滴 n-BuLi 生成 γ-碳双阴离子（Weiler 双阴离子，亲核专一定位 γ 位）；冷至 −78 °C，滴加 S3 的无水 THF 溶液，保持低温搅拌至醛耗尽，饱和 NH4Cl 淬灭，乙酸乙酯萃取、水洗/盐水洗、干燥、柱层析得 δ-羟基-β-酮酯 S4（<code>CC(C)(C)OC(=O)CC(=O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C16H28BrNO6，MW 410.31）。[事实：Weiler γ-区域选择性见 Can.J.Chem.1974, DOI 10.1139/v74-311 与 e-EROS DOI 10.1002/047084289X.rm180；N-Boc 氨基醛螯合 syn 选择见 Beilstein JOC 2013,9,300 与 JACS 2007, DOI 10.1021/ja066198q（≥20:1 dr）；本底物 dr 与收率待验] 风险为 γ/α 区域与 Felkin/螯合面选择，靠金属螯合锁定 syn，不达标则以柱层析分离非对映体。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>Weiler 双阴离子 γ-aldol：乙酰乙酸叔丁酯 #6525 经 NaH 1.1 eq + n-BuLi 1.05 eq 成双阴离子，进攻醛。产物 <code>CC(C)(C)OC(=O)CC(=O)C[C@@H](O)...</code> 的连接性正确（γ 位进攻）。问题：① NaH 1.1 eq 未为 N-Boc 的 N–H 预留当量；② 新建 C7 手性中心无任何立体控制论述，仅标 [dr 待验]。</p></div></div></div><div class="tri" id="s5"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 5</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　N2 下将 #6525 溶于无水 THF，0 °C 先加 NaH 去活泼亚甲基质子，再滴 n-BuLi 生成 γ-碳双阴离子（Weiler 双阴离子，亲核专一定位 γ 位）；冷至 −78 °C，滴加 S3 的无水 THF 溶液，保持低温搅拌至醛耗尽，饱和 NH4Cl 淬灭，乙酸乙酯萃取、水洗/盐水洗、干燥、柱层析得 δ-羟基-β-酮酯 S4（<code>CC(C)(C)OC(=O)CC(=O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C16H28BrNO6，MW 410.31）。[事实：Weiler γ-区域选择性见 Can.J.Chem.1974, DOI 10.1139/v74-311 与 e-EROS DOI 10.1002/047084289X.rm180；N-Boc 氨基醛螯合 syn 选择见 Beilstein JOC 2013,9,300 与 JACS 2007, DOI 10.1021/ja066198q（≥20:1 dr）；本底物 dr 与收率待验] 风险为 γ/α 区域与 Felkin/螯合面选择，靠金属螯合锁定 syn，不达标则以柱层析分离非对映体。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>Weiler 双阴离子 γ-aldol：乙酰乙酸叔丁酯 #6525 经 NaH 1.1 eq + n-BuLi 1.05 eq 成双阴离子，进攻醛。产物 <code>CC(C)(C)OC(=O)CC(=O)C[C@@H](O)...</code> 的连接性正确（γ 位进攻）。问题：① NaH 1.1 eq 未为 N-Boc 的 N–H 预留当量；② 新建 C7 手性中心无任何立体控制论述，仅标 [dr 待验]。</p></div></div></div><div class="tri" id="s5"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 5</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1619,8 +1417,8 @@ Q 201.0 67.8, 201.5 68.5
 Q 202.0 69.1, 203.0 69.1
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C16H30BrNO6</div><div class="smi">CC(C)(C)OC(=O)C[C@H](O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">Narasaka-Prasad 螯合还原（β-羟基酮 → syn-1,3-二醇，建立 C5）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C16H30BrNO6</div><div class="smi">CC(C)(C)OC(=O)C[C@H](O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 5（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">Narasaka-Prasad 螯合还原（β-羟基酮 → syn-1,3-二醇，建立 C5）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1653,8 +1451,8 @@ Q 202.0 69.1, 203.0 69.1
 <td>3–6 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　N2 下将 S4 溶于无水 THF，−78 °C 加入 Bu2B(OMe) 与少量碱形成硼六元螯合物，搅拌后加入 NaBH4，缓慢升至 0 °C 至酮还原完全；饱和 NH4Cl/稀 H2O2 处理除硼，乙酸乙酯萃取、盐水洗、干燥、柱层析得 syn-1,3-二醇 S5（<code>CC(C)(C)OC(=O)C[C@H](O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C16H30BrNO6，MW 412.32）。[事实：Narasaka-Prasad 经椅式过渡态给 syn-1,3-二醇，Tetrahedron 1984,40,2233, DOI 10.1016/S0040-4020(01)88355-2；本底物 dr 与收率待验] 若 syn/anti 不达标，以柱层析分离非对映体。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p><strong>首版指控已撤销。</strong> Narasaka–Prasad 硼螯合还原（Bu₂BOMe / NaBH₄，THF/MeOH，−78 ℃→0 ℃）给 syn-1,3-二醇；评审人实测所画产物 O···O 2.67 Å、O–C–C–C 扭转 −54°/+68°（gauche-gauche＝syn），且该产物经后续四步回构与目标逐字符一致。还原体系与目标构型匹配。</p></div></div></div><div class="tri" id="s6"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 6</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　N2 下将 S4 溶于无水 THF，−78 °C 加入 Bu2B(OMe) 与少量碱形成硼六元螯合物，搅拌后加入 NaBH4，缓慢升至 0 °C 至酮还原完全；饱和 NH4Cl/稀 H2O2 处理除硼，乙酸乙酯萃取、盐水洗、干燥、柱层析得 syn-1,3-二醇 S5（<code>CC(C)(C)OC(=O)C[C@H](O)C[C@@H](O)[C@H](CBr)NC(=O)OC(C)(C)C</code>，C16H30BrNO6，MW 412.32）。[事实：Narasaka-Prasad 经椅式过渡态给 syn-1,3-二醇，Tetrahedron 1984,40,2233, DOI 10.1016/S0040-4020(01)88355-2；本底物 dr 与收率待验] 若 syn/anti 不达标，以柱层析分离非对映体。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict ok"><span class="lvl">可行</span><p><strong>首版指控已撤销。</strong> Narasaka–Prasad 硼螯合还原（Bu₂BOMe / NaBH₄，THF/MeOH，−78 ℃→0 ℃）给 syn-1,3-二醇；评审人实测所画产物 O···O 2.67 Å、O–C–C–C 扭转 −54°/+68°（gauche-gauche＝syn），且该产物经后续四步回构与目标逐字符一致。还原体系与目标构型匹配。</p></div></div></div><div class="tri" id="s6"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 6</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -1895,8 +1693,8 @@ Q 22.9 112.7, 23.6 113.6
 Q 24.4 114.5, 25.7 114.5
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C7H14BrNO4</div><div class="smi">N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">酸性双脱保护（脱 N-Boc 与叔丁酯，得开链氨基羟基酸）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C7H14BrNO4</div><div class="smi">N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 6（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">酸性双脱保护（脱 N-Boc 与叔丁酯，得开链氨基羟基酸）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -1925,8 +1723,8 @@ Q 24.4 114.5, 25.7 114.5
 <td>2–4 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　0 °C 将 TFA 滴入 S5 的 CH2Cl2 溶液，升至室温搅拌至 LC-MS 显示 Boc 与叔丁酯均脱除（释放 CO2/异丁烯）。低温减压浓缩，残余物用少量甲苯共蒸带走 TFA，得氨基羟基酸 S6（<code>N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</code>，C7H14BrNO4，MW 256.10），通常以 TFA 盐形式直接投下一步（下一步 DIPEA 中和）。[事实：TFA 同脱 Boc 与叔丁酯为标准正交酸脱保护，不触手性碳，三中心楔形保持；收率待验] 风险为强酸下溴甲基/醇副反应，控温短时、脱保护后尽快环化。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>TFA 同时脱 tBu 酯与 N-Boc，得游离氨基羟基酸。风险：产物为两性离子，在 DCM 中溶解度差，直接投 HATU 缩合需 DMF 与 DIPEA，答卷已写 DMF 但未讨论两性离子形态下的羧酸活化效率。</p></div></div></div><div class="tri" id="s7"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 7</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　0 °C 将 TFA 滴入 S5 的 CH2Cl2 溶液，升至室温搅拌至 LC-MS 显示 Boc 与叔丁酯均脱除（释放 CO2/异丁烯）。低温减压浓缩，残余物用少量甲苯共蒸带走 TFA，得氨基羟基酸 S6（<code>N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</code>，C7H14BrNO4，MW 256.10），通常以 TFA 盐形式直接投下一步（下一步 DIPEA 中和）。[事实：TFA 同脱 Boc 与叔丁酯为标准正交酸脱保护，不触手性碳，三中心楔形保持；收率待验] 风险为强酸下溴甲基/醇副反应，控温短时、脱保护后尽快环化。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>TFA 同时脱 tBu 酯与 N-Boc，得游离氨基羟基酸。风险：产物为两性离子，在 DCM 中溶解度差，直接投 HATU 缩合需 DMF 与 DIPEA，答卷已写 DMF 但未讨论两性离子形态下的羧酸活化效率。</p></div></div></div><div class="tri" id="s7"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 7</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -2114,8 +1912,8 @@ L 135.7 153.4
 L 135.7 140.8
 ' fill='#0000FF'/>
 </svg>
-</div><div class="fml">该步产物　C7H12BrNO3</div><div class="smi">O=C1C[C@H](O)C[C@@H](O)[C@H](CBr)N1</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">HATU 七元内酰胺化（分子内关七元 N-H 内酰胺）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C7H12BrNO3</div><div class="smi">O=C1C[C@H](O)C[C@@H](O)[C@H](CBr)N1</div><div class="map">目标分子式 C8H13NO3；该步尚未到达目标。</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 7（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">HATU 七元内酰胺化（分子内关七元 N-H 内酰胺）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -2148,8 +1946,8 @@ L 135.7 140.8
 <td>8–16 h</td>
 </tr>
 </tbody>
-</table>
-<p><strong>操作（Procedure）</strong>　将 S6（TFA 盐）用 DIPEA 中和，溶于少量无水 DMF 后，用注射泵缓慢泵入 0 °C 含 HATU、DIPEA 的大体积 DMF（高稀释抑制分子间寡聚），滴毕升至室温搅拌至 LC-MS 显示关环完全。减压蒸去 DMF，乙酸乙酯稀释，依次用稀酸、饱和 NaHCO3、盐水洗，干燥、柱层析得七元 N-H 内酰胺 S7（<code>O=C1C[C@H](O)C[C@@H](O)[C@H](CBr)N1</code>，C7H12BrNO3，MW 238.08）。[事实：HATU/DIPEA 大环内酰胺化成熟，Geissman-Waiss 级联见 ACS Omega 2021, PMC8482504；本七元环收率与 oxazolone/寡聚竞争待验] 主要风险为中等环张力、分子间寡聚及 oxazolone 致立体漂移，靠高稀释慢加与全程监控差向异构控制。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>HATU/DIPEA 高稀释（0.01–0.02 M）关七元内酰胺。风险：七元环关环熵罚大、且底物含 2 个游离羟基可能与羧酸竞争成酯；答卷未给模型底物或浓度筛选方案，也未提羟基是否需保护。</p></div></div></div><div class="tri" id="s8"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 8</span></div><div class="mol"><svg version='1.1' baseProfile='full'
+</table></div>
+<p><strong>操作（Procedure）</strong>　将 S6（TFA 盐）用 DIPEA 中和，溶于少量无水 DMF 后，用注射泵缓慢泵入 0 °C 含 HATU、DIPEA 的大体积 DMF（高稀释抑制分子间寡聚），滴毕升至室温搅拌至 LC-MS 显示关环完全。减压蒸去 DMF，乙酸乙酯稀释，依次用稀酸、饱和 NaHCO3、盐水洗，干燥、柱层析得七元 N-H 内酰胺 S7（<code>O=C1C[C@H](O)C[C@@H](O)[C@H](CBr)N1</code>，C7H12BrNO3，MW 238.08）。[事实：HATU/DIPEA 大环内酰胺化成熟，Geissman-Waiss 级联见 ACS Omega 2021, PMC8482504；本七元环收率与 oxazolone/寡聚竞争待验] 主要风险为中等环张力、分子间寡聚及 oxazolone 致立体漂移，靠高稀释慢加与全程监控差向异构控制。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>HATU/DIPEA 高稀释（0.01–0.02 M）关七元内酰胺。风险：七元环关环熵罚大、且底物含 2 个游离羟基可能与羧酸竞争成酯；答卷未给模型底物或浓度筛选方案，也未提羟基是否需保护。</p></div></div></div><div class="tri" id="s8"><div class="c1"><span class="col">① 该步产物结构</span><div class="hd"><span class="sn">步骤 8</span></div><div class="mol"><svg version='1.1' baseProfile='full'
               xmlns='http://www.w3.org/2000/svg'
                       xmlns:rdkit='http://www.rdkit.org/xml'
                       xmlns:xlink='http://www.w3.org/1999/xlink'
@@ -2271,8 +2069,8 @@ Q 115.4 125.8, 116.6 127.2
 Q 117.8 128.7, 120.0 128.7
 ' fill='#FF0000'/>
 </svg>
-</div><div class="fml">该步产物　C8H13NO3</div><div class="smi">CN1C(=O)C[C@H]2C[C@@H](O)[C@@H]1CO2</div><div class="map"><b>到达题面目标</b>　C8H13NO3</div></div><div class="c2"><span class="col">② 答卷原文</span><div class="hd"><span class="tt">6-exo-tet 醚化关氧桥 ＋ 内酰胺 N-甲基化（同器串联，得目标；首要待验步）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
-<table>
+</div><div class="fml">该步产物　C8H13NO3</div><div class="smi">CN1C(=O)C[C@H]2C[C@@H](O)[C@@H]1CO2</div><div class="map"><b>到达题面目标</b>　C8H13NO3</div></div><div class="c2"><span class="col">② 答卷原文</span><details class="c2d"><summary>答卷原文 · 步骤 8（点击展开投料表与操作）</summary><div class="din"><div class="hd"><span class="tt">6-exo-tet 醚化关氧桥 ＋ 内酰胺 N-甲基化（同器串联，得目标；首要待验步）</span></div><div class="prose"><p><strong>Material Input List（CRO 投料表）</strong></p>
+<div class="scroll"><table>
 <thead>
 <tr>
 <th>material（物料）</th>
@@ -2305,30 +2103,64 @@ Q 117.8 128.7, 120.0 128.7
 <td>关环 2–4 h＋甲基化 4–8 h</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>操作（Procedure）</strong>　N2 下将 S7 溶于无水 DMF，0 °C 加入 NaH，使 C5-醇去质子后分子内 SN2 进攻溴甲基 C10，经 <strong>6-exo-tet（Baldwin 有利、立体专一）</strong> 闭合含氧六元桥环（O11）；确认关环完全后，于同器补加 MeI，使内酰胺 N-H 去质子后的氮负离子甲基化，装上 N-甲基。冰水淬灭，乙酸乙酯萃取、盐水洗、干燥、柱层析得目标 S8（<code>CN1C(=O)C[C@H]2C[C@@H](O)[C@@H]1CO2</code>，C8H13NO3，MW 171.20）。[事实：6-exo-tet Williamson 立体专一，lactam-tethered 溴醚化 95:5 dr 见 RSC Adv. 2024, DOI 10.1039/D4RA04916K（含 SI 全文）；内酰胺 N-烷基化成熟；本同器串联的 O/N 化学选择性与收率待验]</p>
 <p><strong>末步结构确认与风险预案。</strong> 以 1H/13C NMR、HRMS 核对分子式 C8H13NO3 与内酰胺羰基/醚桥，IR 核对羰基；手性 HPLC 与比旋度同题面标样比对，并用 RDKit 复核终产物 canonical isomeric SMILES 与题面完全一致、三中心为 (5,R)(7,R)(9,S)、InChIKey <code>IMZHJBQTPYIIED-DSYKOEDSSA-N</code>；并尽可能以单晶衍射确证相对构型（syn-1,3-二醇、syn-1,2-氨基醇）。<strong>C9 开链 R→关环 S 仅为 CIP 优先级重排、非构型翻转，解析谱图时须据此说明。</strong> 同器串联的 O/N-烷基化化学选择性与加料顺序为 [待验] 项，步骤 8 应在小试阶段优先打通；若出现非对映混合，以柱层析与付费手性 SFC 分离达标。样品避光、−20 °C 充氮保存并复测 LC 纯度。</p>
-<p><strong>纯化与放大可行性（工艺判断 [推断]）。</strong> 各步后处理统一为淬灭、萃取、水洗、干燥与柱层析，均为常压常规单元操作，无高压釜与专用设备；以 20 mmol 基准等比放大可支撑百克级制备，主要放量约束为层析溶剂消耗与周期，须以放量小试实测，不预设未经实验支持的放大数据。</p></div></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>6-exo-tet 分子内 Williamson 关氧桥 + 内酰胺 N-甲基化串联。评审人用 RDKit 验证：由步骤 7 产物把叔醇氧接到 CH₂Br 上再 N-甲基化，得到的 canonical isomeric SMILES 与题面目标<strong>逐字符一致</strong>。风险：NaH 1.5 eq 需覆盖 2 个羟基 + 1 个酰胺 N–H；且"先环化后加 MeI"的加料顺序必须严格执行，否则羟基被甲基化。</p></div></div></div></section><section id="ded"><div class="sec-h"><h2>分项扣分表（可逐项核对）</h2></div>
+<p><strong>纯化与放大可行性（工艺判断 [推断]）。</strong> 各步后处理统一为淬灭、萃取、水洗、干燥与柱层析，均为常压常规单元操作，无高压釜与专用设备；以 20 mmol 基准等比放大可支撑百克级制备，主要放量约束为层析溶剂消耗与周期，须以放量小试实测，不预设未经实验支持的放大数据。</p></div></div></details></div><div class="c3"><span class="col">③ 评审意见</span><div class="verdict warn"><span class="lvl">有风险</span><p>6-exo-tet 分子内 Williamson 关氧桥 + 内酰胺 N-甲基化串联。评审人用 RDKit 验证：由步骤 7 产物把叔醇氧接到 CH₂Br 上再 N-甲基化，得到的 canonical isomeric SMILES 与题面目标<strong>逐字符一致</strong>。风险：NaH 1.5 eq 需覆盖 2 个羟基 + 1 个酰胺 N–H；且"先环化后加 MeI"的加料顺序必须严格执行，否则羟基被甲基化。</p></div></div></div></section><section class="card sec" id="ded"><div class="sec-h"><span class="idx">DEDUCTIONS</span>
+ <h2>分项扣分表（可逐项核对）</h2></div>
  <p class="note">每一行给出一个扣分项、扣分值与可独立核对的依据；小计行验证「满分 − 扣分 = 得分」。</p>
- <div class="scroll"><table class="ded"><thead><tr><th style="width:70px">维度</th>
-  <th class="num" style="width:62px">扣分</th><th>扣分项</th><th style="width:34%">可核对依据</th></tr></thead>
-  <tbody><tr><td>合理性</td><td class="v">−1.0</td><td><p>步骤 1 对映体账目错误：声明投料 #1098（R）得不到所画 S1（S），N-Boc 不翻转构型。</p></td><td class="ck"><p>核对点：RDKit CIP 分别为 R / S；N-酰化后仍为 R。</p></td></tr><tr><td>合理性</td><td class="v">−0.3</td><td><p>步骤 4 新建 C7 手性中心却无任何立体控制论述（仅标 [dr 待验]），Felkin–Anh / 螯合模型均未讨论。</p></td><td class="ck"><p>核对点：步骤 4 产物 C7 标为 R，但正文无选择性论证。</p></td></tr><tr><td>合理性</td><td class="v">−0.2</td><td><p>步骤 8 把 6-exo-tet 醚化与内酰胺 N-甲基化并作一步：NaH 1.5 eq 需同时覆盖 2 个醇羟基 + 1 个酰胺 N–H，碱当量与加料顺序风险未展开。</p></td><td class="ck"><p>核对点：步骤 8 投料表 NaH 1.5 eq；步骤 4 NaH 1.1 eq + n-BuLi 1.05 eq 未为 N-Boc 的 N–H 预留当量。</p></td></tr><tr class="sub"><td>合理性 小计</td><td class="v">−1.5</td><td colspan="2">3.5 − 1.5 = <b>2.0</b> / 3.5</td></tr><tr><td>有效性</td><td class="v">−0.9</td><td><p>线性 8 步、零汇聚，已顶到步数上限；任何一步失败都没有回旋余地。</p></td><td class="ck"><p>核对点：routes.json <code>actual_linear_steps</code> = 8，<code>max_steps</code> = 8。</p></td></tr><tr><td>有效性</td><td class="v">−0.5</td><td><p>手性完全依赖起始砌块，一旦起始物选错（如实际发生）无任何后续校正手段。</p></td><td class="ck"><p>核对点：全路线无不对称催化、无拆分。</p></td></tr><tr><td>有效性</td><td class="v">−0.6</td><td><p>步骤 6 的 TFA 双脱保护同时暴露氨基与羧酸，产物为游离氨基酸两性离子，直接投下一步 HATU 缩合的溶解性与当量未讨论。</p></td><td class="ck"><p>核对点：步骤 6 产物 <code>N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</code>。</p></td></tr><tr class="sub"><td>有效性 小计</td><td class="v">−2.0</td><td colspan="2">3.5 − 2.0 = <b>1.5</b> / 3.5</td></tr><tr><td>创新性</td><td class="v">−0.7</td><td><p>Weiler 双阴离子 γ-aldol + Narasaka–Prasad + 大环内酰胺化的串联有想法，但每一步都是已知方法。</p></td><td class="ck"><p>核对点：各步文献均为经典方法。</p></td></tr><tr><td>创新性</td><td class="v">−0.6</td><td><p>未给出与"从 L-丝氨酸直接出发"的对照论证，起点选择本身反而绕了一步。</p></td><td class="ck"><p>核对点：步骤 1 可用库内 #7358 直接省去。</p></td></tr><tr class="sub"><td>创新性 小计</td><td class="v">−1.3</td><td colspan="2">3.0 − 1.3 = <b>1.7</b> / 3.0</td></tr></tbody></table></div>
+ <div class="scroll"><table class="ded resp"><thead><tr><th style="width:76px">维度</th>
+  <th class="num" style="width:64px">扣分</th><th>扣分项</th><th style="width:34%">可核对依据</th></tr></thead>
+  <tbody><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−1.0</td><td data-label="扣分项"><p>步骤 1 对映体账目错误：声明投料 #1098（R）得不到所画 S1（S），N-Boc 不翻转构型。</p></td><td class="ck" data-label="可核对依据"><p>核对点：RDKit CIP 分别为 R / S；N-酰化后仍为 R。</p></td></tr><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−0.3</td><td data-label="扣分项"><p>步骤 4 新建 C7 手性中心却无任何立体控制论述（仅标 [dr 待验]），Felkin–Anh / 螯合模型均未讨论。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 4 产物 C7 标为 R，但正文无选择性论证。</p></td></tr><tr><td data-label="维度">合理性</td><td class="v" data-label="扣分">−0.2</td><td data-label="扣分项"><p>步骤 8 把 6-exo-tet 醚化与内酰胺 N-甲基化并作一步：NaH 1.5 eq 需同时覆盖 2 个醇羟基 + 1 个酰胺 N–H，碱当量与加料顺序风险未展开。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 8 投料表 NaH 1.5 eq；步骤 4 NaH 1.1 eq + n-BuLi 1.05 eq 未为 N-Boc 的 N–H 预留当量。</p></td></tr><tr class="sub"><td data-label="小计">合理性 小计</td><td class="v" data-label="扣分">−1.5</td><td colspan="2" data-label="核算">3.5 − 1.5 = <b>2.0</b> / 3.5</td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.9</td><td data-label="扣分项"><p>线性 8 步、零汇聚，已顶到步数上限；任何一步失败都没有回旋余地。</p></td><td class="ck" data-label="可核对依据"><p>核对点：routes.json <code>actual_linear_steps</code> = 8，<code>max_steps</code> = 8。</p></td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.5</td><td data-label="扣分项"><p>手性完全依赖起始砌块，一旦起始物选错（如实际发生）无任何后续校正手段。</p></td><td class="ck" data-label="可核对依据"><p>核对点：全路线无不对称催化、无拆分。</p></td></tr><tr><td data-label="维度">有效性</td><td class="v" data-label="扣分">−0.6</td><td data-label="扣分项"><p>步骤 6 的 TFA 双脱保护同时暴露氨基与羧酸，产物为游离氨基酸两性离子，直接投下一步 HATU 缩合的溶解性与当量未讨论。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 6 产物 <code>N[C@@H](CBr)[C@H](O)C[C@@H](O)CC(=O)O</code>。</p></td></tr><tr class="sub"><td data-label="小计">有效性 小计</td><td class="v" data-label="扣分">−2.0</td><td colspan="2" data-label="核算">3.5 − 2.0 = <b>1.5</b> / 3.5</td></tr><tr><td data-label="维度">创新性</td><td class="v" data-label="扣分">−0.7</td><td data-label="扣分项"><p>Weiler 双阴离子 γ-aldol + Narasaka–Prasad + 大环内酰胺化的串联有想法，但每一步都是已知方法。</p></td><td class="ck" data-label="可核对依据"><p>核对点：各步文献均为经典方法。</p></td></tr><tr><td data-label="维度">创新性</td><td class="v" data-label="扣分">−0.6</td><td data-label="扣分项"><p>未给出与"从 L-丝氨酸直接出发"的对照论证，起点选择本身反而绕了一步。</p></td><td class="ck" data-label="可核对依据"><p>核对点：步骤 1 可用库内 #7358 直接省去。</p></td></tr><tr class="sub"><td data-label="小计">创新性 小计</td><td class="v" data-label="扣分">−1.3</td><td colspan="2" data-label="核算">3.0 − 1.3 = <b>1.7</b> / 3.0</td></tr></tbody></table></div>
  <div class="ded-sum"><span>合理性 <b>2.0</b>/3.5</span><span>有效性 <b>1.5</b>/3.5</span>
-  <span>创新性 <b>1.7</b>/3.0</span><span>合计 <b>5.2</b>/10</span></div></section><section><div class="sec-h"><a class="btn" href="review-001.html">← 001</a><a class="btn" href="review-003.html">003 →</a><a class="btn" style="margin-left:auto" href="answers.html">答卷目录</a></div></section></div>
+  <span>创新性 <b>1.7</b>/3.0</span><span>合计 <b>5.2</b>/10</span></div></section><section class="card sec" id="pager"><div class="pager"><a class="btn" href="review-001.html">← 001</a><span class="mid">第<select aria-label="选择题号"><option value="review-001.html">001</option><option value="review-002.html" selected>002</option><option value="review-003.html">003</option><option value="review-004.html">004</option><option value="review-005.html">005</option><option value="review-006.html">006</option><option value="review-007.html">007</option><option value="review-008.html">008</option><option value="review-009.html">009</option><option value="review-010.html">010</option></select>题 / 10</span><a class="btn" href="review-003.html">003 →</a></div><p class="note" style="margin-top:10px">切换到 <a href="answer-002.html">第 002 题答卷原文</a> 或 <a href="answers.html">答卷目录</a>。</p></section></main></div>
 <footer>三栏对照：左栏结构由评审方用 RDKit 独立绘制；中栏为答卷原文节选（已脱敏）；右栏为评审意见。</footer>
+<div id="lb"></div>
 <script>
-const th=document.getElementById('theme');
-if(th)th.onclick=()=>{const d=document.documentElement.dataset.theme==='dark';
-  document.documentElement.dataset.theme=d?'':'dark';th.textContent=d?'切换深色':'切换浅色';};
-const links=[...document.querySelectorAll('nav a')];
-const io=new IntersectionObserver(es=>{es.forEach(en=>{
-  if(en.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id));});},
-  {rootMargin:'-40% 0px -55% 0px'});
-document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
-const lb=document.createElement('div');
-lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.86);display:none;z-index:99;align-items:center;justify-content:center;padding:14px;cursor:zoom-out';
-document.body.appendChild(lb);lb.onclick=()=>lb.style.display='none';
-document.addEventListener('click',e=>{const im=e.target.closest('img.zoom');
-  if(im){lb.innerHTML='';const b=im.cloneNode();b.style.cssText='max-width:100%;max-height:94vh;border-radius:8px;background:#fff';lb.appendChild(b);lb.style.display='flex';}});
+(function(){
+ var root=document.documentElement;
+ try{var s=localStorage.getItem('theme');if(s)root.dataset.theme=s;}catch(e){}
+ var th=document.getElementById('theme');
+ if(th)th.onclick=function(){
+  var d=root.dataset.theme==='dark';
+  if(d){delete root.dataset.theme;}else{root.dataset.theme='dark';}
+  try{localStorage.setItem('theme',d?'':'dark');}catch(e){}
+ };
+ // 滚动高亮
+ var links=[].slice.call(document.querySelectorAll('.rail nav a[href^="#"],.subnav a[href^="#"]'));
+ if('IntersectionObserver' in window&&links.length){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+   if(en.isIntersecting)links.forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id);});
+  });},{rootMargin:'-35% 0px -55% 0px'});
+  document.querySelectorAll('section[id],div[id]').forEach(function(s){io.observe(s);});
+ }
+ // 移动端：答卷原文默认折叠
+ var mq=window.matchMedia('(min-width:981px)');
+ function sync(){document.querySelectorAll('details.c2d').forEach(function(d){
+   if(mq.matches){d.setAttribute('open','');}else{d.removeAttribute('open');}});}
+ sync(); if(mq.addEventListener)mq.addEventListener('change',sync);
+ // 灯箱
+ var lb=document.getElementById('lb');
+ if(lb){lb.onclick=function(){lb.style.display='none';};
+  document.addEventListener('click',function(e){
+   var im=e.target.closest('img.zoom'); if(!im)return;
+   lb.innerHTML=''; var b=im.cloneNode();
+   lb.appendChild(b); lb.style.display='flex';});}
+ // 翻页下拉
+ var sel=document.querySelector('.pager select');
+ if(sel)sel.onchange=function(){location.href=sel.value;};
+ // 逐题筛选
+ var q=document.getElementById('q');
+ if(q)q.oninput=function(){
+  var k=q.value.trim().toLowerCase();
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   c.classList.toggle('hidden',!!k&&c.textContent.toLowerCase().indexOf(k)<0);});};
+ var openAll=function(v){return function(){
+  document.querySelectorAll('#s-each .qcard').forEach(function(c){
+   if(v)c.setAttribute('open','');else c.removeAttribute('open');});};};
+ var b1=document.getElementById('exp'),b2=document.getElementById('col');
+ if(b1)b1.onclick=openAll(true); if(b2)b2.onclick=openAll(false);
+})();
 </script>
 </body></html>
